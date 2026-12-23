@@ -1,4 +1,4 @@
-FROM docker.io/library/node:24.21.0-bookworm-slim AS sources
+FROM docker.io/library/node:26.15.1-bookworm-slim AS sources
 WORKDIR /src
 COPY .prettierrc ./
 COPY console-addons-js/package.json console-addons-js/package-lock.json \
