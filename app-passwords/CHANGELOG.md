@@ -1,3 +1,9 @@
+## 2.0.1 (2026-12-23)
+
+### Fix
+
+- **prod-deps**: update Keycloak and production dependencies (#191) ([ad171d5](https://github.com/radicallyopensecurity/keycloak-extensions/commit/ad171d51a5c43b2291f39a507c32b0b4e19b3302))
+
 ## 2.0.0 (2026-12-23)
 
 ### Feat

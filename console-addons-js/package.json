@@ -1,6 +1,6 @@
 {
   "name": "@radicallyopensecurity/keycloak-console-addons",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Types, page helpers, components and the Vite plugin for Keycloak Console Addons pages",
   "type": "module",
   "license": "GPL-3.0-only",

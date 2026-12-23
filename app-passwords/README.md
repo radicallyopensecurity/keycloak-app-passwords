@@ -10,7 +10,7 @@
     Visit <a href="https://radicallyopensecurity.com">radicallyopensecurity.com</a> to learn more about us.
   </p>
 
-[![Version 2.0.0](https://img.shields.io/badge/Version-2.0.0-blue)](https://github.com/radicallyopensecurity/keycloak-extensions/releases)
+[![Version 2.0.1](https://img.shields.io/badge/Version-2.0.1-blue)](https://github.com/radicallyopensecurity/keycloak-extensions/releases)
 [![Java 21](https://img.shields.io/badge/Java-21-orange?logo=openjdk)](https://adoptium.net/temurin/releases/?version=21)
 [![Node 24](https://img.shields.io/badge/Node-24-339933?logo=nodedotjs&logoColor=white)](https://nodejs.org/en/download/archive/v24)
 [![Keycloak 26.8](https://img.shields.io/badge/Keycloak-26.8-00b8e3?logo=keycloak&logoColor=white)](https://www.keycloak.org/archive/downloads-26.8.3.html)
