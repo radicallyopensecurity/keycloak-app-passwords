@@ -26,6 +26,7 @@
       "/^\\.github/requirements\\.txt$/"
     ]
   },
+  "separateMajorMinor": false,
   "packageRules": [
     {
       "matchManagers": [
@@ -40,8 +41,24 @@
       "enabled": false
     },
     {
+      "description": "Group tooling and npm engines with CI. Later rules assign npm packages by dependency type.",
+      "matchManagers": [
+        "github-actions",
+        "dockerfile",
+        "docker-compose",
+        "mise",
+        "pip-compile",
+        "poetry",
+        "npm"
+      ],
+      "groupName": "CI dependencies",
+      "semanticCommitType": "chore",
+      "semanticCommitScope": "ci"
+    },
+    {
       "matchDepTypes": [
         "dependencies",
+        "peerDependencies",
         "compile",
         "provided",
         "runtime",

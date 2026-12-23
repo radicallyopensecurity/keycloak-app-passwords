@@ -8,10 +8,12 @@ permissions:
   contents: read
 
 jobs:
-  lint:
-    name: Lint Commits
+  plan:
+    name: Lint Commits and Plan Release
     runs-on: ubuntu-latest
     if: ${{ !startsWith(github.event.head_commit.message, 'bump:') }}
+    outputs:
+      components: ${{ steps.plan.outputs.components }}
     steps:
       - name: Checkout Repo
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -27,29 +29,24 @@ jobs:
           BEFORE: ${{ github.event.before }}
         run: ./.internal/ci/lint-commits.sh "$BEFORE"
 
-  plan:
-    name: Plan
-    runs-on: ubuntu-latest
-    if: ${{ !startsWith(github.event.head_commit.message, 'bump:') }}
-    outputs:
-      components: ${{ steps.affected.outputs.components }}
-      e2e: ${{ steps.affected.outputs.e2e }}
-    steps:
-      - name: Checkout Repo
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          persist-credentials: false
-          fetch-depth: 0
-
-      - name: Find Affected Components
-        id: affected
+      - name: Preview Version Bumps
+        id: plan
         env:
           BEFORE: ${{ github.event.before }}
-        run: ./.internal/ci/affected-components.sh "$BEFORE" >> "$GITHUB_OUTPUT"
+        run: |
+          planned="$(./.internal/ci/changed-components.sh)"
+          if [ -z "$planned" ]; then
+            echo "No version bumps. Skipping builds and release."
+            echo 'components=[]' >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          echo "$planned"
+          ./.internal/ci/affected-components.sh "$BEFORE" >> "$GITHUB_OUTPUT"
 
   checks:
     name: Checks
-    needs: [plan]
+    needs: plan
+    if: ${{ needs.plan.outputs.components != '[]' }}
     uses: ./.github/workflows/checks.yml
     with:
       components: ${{ needs.plan.outputs.components }}
@@ -61,7 +58,7 @@ jobs:
     environment: release
     permissions:
       contents: write
-    needs: [lint, checks]
+    needs: checks
     concurrency:
       group: ${{ github.workflow }}-release
       cancel-in-progress: false

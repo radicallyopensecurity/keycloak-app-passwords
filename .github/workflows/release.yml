@@ -92,7 +92,7 @@ jobs:
         if: ${{ !startsWith(matrix.tag, 'console-addons-js-') }}
         uses: ./.github/actions/setup-docker
         with:
-          component: release
+          component: ${{ matrix.tag }}
 
       - name: Build Jar
         if: ${{ !startsWith(matrix.tag, 'console-addons-js-') }}
