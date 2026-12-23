@@ -52,7 +52,7 @@ RUN --mount=type=cache,target=/root/.m2,id=m2,sharing=locked \
 
 FROM sources AS test
 RUN --mount=type=cache,target=/root/.m2,id=m2,sharing=locked \
-    mvn -B -pl addon-template verify
+    mvn -B -ntp -pl addon-template verify
 
 FROM scratch AS build
 COPY --from=compile /out /

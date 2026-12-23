@@ -15,6 +15,7 @@ import org.keycloak.http.simple.SimpleHttpResponse;
 import org.keycloak.representations.idm.ClientRepresentation;
 import org.keycloak.representations.idm.RealmRepresentation;
 import org.keycloak.representations.idm.RoleRepresentation;
+import org.keycloak.representations.idm.ScopeMappingRepresentation;
 import org.keycloak.testframework.annotations.InjectAdminClient;
 import org.keycloak.testframework.annotations.InjectRealm;
 import org.keycloak.testframework.annotations.InjectSimpleHttp;
@@ -61,9 +62,20 @@ class TemplateIntegrationTest {
 
         @Override
         public RealmBuilder configure(RealmBuilder realm) {
+            var scope = new ScopeMappingRepresentation();
+            scope.setClient(CLIENT_ID);
+            scope.role("manage-realm");
+            realm.build().setClientScopeMappings(Map.of("realm-management", List.of(scope)));
+
             return realm
                 .name("template-test")
-                .clients(ClientBuilder.create(CLIENT_ID).publicClient(true).directAccessGrantsEnabled(true).build())
+                .clients(
+                    ClientBuilder.create(CLIENT_ID)
+                        .publicClient(true)
+                        .fullScopeEnabled(false)
+                        .directAccessGrantsEnabled(true)
+                        .build()
+                )
                 .users(
                     user("plain").build(),
                     user("staffer").build(),
