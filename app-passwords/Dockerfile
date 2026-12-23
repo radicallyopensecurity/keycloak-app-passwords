@@ -1,6 +1,6 @@
-FROM docker.io/library/node:24.21.0-bookworm-slim AS node
+FROM docker.io/library/node:24.24.0-bookworm-slim AS node
 
-FROM docker.io/library/maven:3.10.0-eclipse-temurin-21 AS toolchain
+FROM docker.io/library/maven:3.10.3-eclipse-temurin-21 AS toolchain
 COPY --from=node /usr/local/bin/node /usr/local/bin/node
 COPY --from=node /usr/local/lib/node_modules /usr/local/lib/node_modules
 RUN ln -s ../lib/node_modules/npm/bin/npm-cli.js /usr/local/bin/npm \
@@ -68,7 +68,7 @@ RUN --mount=type=cache,target=/root/.m2,id=m2,sharing=locked \
 FROM scratch AS build-dev
 COPY --from=compile-dev /out /
 
-FROM docker.io/cypress/included:16.0.0 AS e2e
+FROM docker.io/cypress/included:16.6.0 AS e2e
 WORKDIR /e2e
 COPY app-passwords/e2e/package.json app-passwords/e2e/package-lock.json ./
 RUN --mount=type=cache,target=/root/.npm,id=npm,sharing=locked \
