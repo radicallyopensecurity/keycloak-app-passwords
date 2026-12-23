@@ -1,4 +1,4 @@
-FROM docker.io/library/node:24.21.0-bookworm-slim AS sources
+FROM docker.io/library/node:24.24.0-bookworm-slim AS sources
 RUN apt-get update \
     && apt-get install -y --no-install-recommends make unzip zip \
     && rm -rf /var/lib/apt/lists/*

@@ -1,4 +1,4 @@
-FROM docker.io/library/node:24.21.0-bookworm-slim AS node
+FROM docker.io/library/node:24.24.0-bookworm-slim AS node
 
 FROM docker.io/library/maven:3.10.0-eclipse-temurin-21 AS toolchain
 COPY --from=node /usr/local/bin/node /usr/local/bin/node
