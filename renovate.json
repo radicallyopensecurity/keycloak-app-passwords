@@ -1,6 +1,8 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
-  "dependencyDashboard": true,
+  "dependencyDashboard": {
+    "enabled": true
+  },
   "labels": [
     "renovate"
   ],
@@ -25,6 +27,18 @@
     ]
   },
   "packageRules": [
+    {
+      "matchManagers": [
+        "maven"
+      ],
+      "matchDepTypes": [
+        "parent-root"
+      ],
+      "matchPackageNames": [
+        "org.radicallyopensecurity:keycloak-extensions"
+      ],
+      "enabled": false
+    },
     {
       "matchDepTypes": [
         "dependencies",
@@ -60,6 +74,7 @@
     {
       "matchPackageNames": [
         "/^org\\.keycloak:/",
+        "org.keycloak.testframework:keycloak-test-framework-bom",
         "quay.io/keycloak/keycloak",
         "@keycloak/*",
         "keycloak-js"

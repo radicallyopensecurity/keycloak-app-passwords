@@ -57,22 +57,3 @@ Commits follow [Conventional Commits](https://www.conventionalcommits.org) and l
 ## License
 
 [GPL-3.0](./LICENSE.md)
-
-## Releases
-
-A push to `main` runs the Build workflow. After checks pass, the release job commits version updates and changelogs, pushes component tags, then pushes a separate `release-YYYY-MM-DD` tag to start `release.yml`. Additional releases on the same UTC day use a numeric suffix. The template is checked but has no release.
-
-| Component | First component tag | Distribution |
-| --- | --- | --- |
-| App passwords | `app-passwords-2.0.0` | GitHub JAR |
-| ROS theme | `ros-theme-2.0.0` | GitHub JAR |
-| Console addons | `console-addons-1.0.0` | GitHub JAR |
-| Account dashboard | `account-dashboard-1.0.0` | GitHub JAR |
-| Console addons JS | `console-addons-js-1.0.0` | npm and GitHub release notes |
-
-Before the first push, configure both environments:
-
-1. In GitHub, add a write-enabled repository deploy key and store its private key as `DEPLOY_KEY` in the `release` environment. Allow the key to push release commits to `main` and create tags.
-2. In the npm settings for `@radicallyopensecurity/keycloak-console-addons`, add a GitHub Actions trusted publisher for `radicallyopensecurity/keycloak-extensions`, workflow filename `release.yml`, environment `npm`, with publish permission. Allow release tags in the GitHub `npm` environment. The workflow uses OIDC without a stored npm token.
-
-After the first component tags, Commitizen calculates each version from conventional commits and the paths in that component's `.cz.toml`. Preview the next release with `./.internal/ci/changed-components.sh` in a full checkout with the release tools installed. To retry publication, run the Release workflow with the existing `release-*` tag. The npm step skips an already published version.

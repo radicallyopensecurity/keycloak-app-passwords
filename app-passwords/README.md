@@ -91,19 +91,41 @@ This addon includes a Roles tab where you can create custom roles. A custom role
 
 ### Access and storage
 
-The account page signs in through the `console-addons` client. The account API accepts tokens issued to this enabled client by default. For one additional trusted application, set the realm attribute `app-passwords.additional-client` to its exact client ID. Remove that attribute to return to the default. Review existing API callers before upgrading. Each user still needs the relevant password grant. When reviewing grants, check the role on `addon-app-passwords`, including inherited roles.
+The account page uses `console-addons`. Keep this client enabled. By default, the account API accepts only its tokens.
 
-Before enabling a password, declare **both** the hash and creation timestamp under Realm settings → User profile. Set View and Edit to Admin only. The add-on hides entries without protected fields. Before renaming, declare the destination fields with the same permissions and keep the original fields protected. A rename copies values and leaves the originals in place. Retire old mappings and remove obsolete values after verifying the migration. Changing permissions does not invalidate previously stored values.
+- To trust one more client, set the realm attribute `app-passwords.additional-client` to its exact client ID. Remove the attribute to restore the default.
+- Review API callers before upgrading. Check each user's password grants on `addon-app-passwords`, including inherited roles.
 
-Generation and verification share two concurrent hashing slots per server process. Each realm/user pair can start 20 hash operations per fixed one-minute window per process. Each window tracks at most 4,096 pairs. Excess work returns HTTP 429 with a 60-second retry delay. Budget heap for two simultaneous hashes plus Keycloak and JVM overhead. For a cluster, enforce any shared quota at the gateway and validate capacity before rollout.
+#### User attributes
+
+Before enabling a password, add its hash and creation timestamp under **Realm settings → User profile**. Set **View** and **Edit** to **Admin** only for both attributes. The add-on hides passwords unless both attributes are protected.
+
+Renaming copies the values and leaves the originals in place. Create the new attributes with the same permissions first. Keep the originals protected. Verify the copy, then remove old mappings and values. Changing permissions alone won't invalidate stored passwords.
+
+#### Hashing limits
+
+Each server process limits generation and verification together.
+
+- Two hashes at a time
+- 20 hashes per user per realm in each fixed one-minute window
+- 4,096 distinct realm/user pairs per window
+
+Excess requests return HTTP 429. Retry after 60 seconds.
+
+Allow enough heap for two concurrent hashes plus Keycloak and JVM overhead. In a cluster, enforce shared quotas at the gateway and check capacity before rollout.
 
 ### Revocation procedure
 
-Revoking a grant changes access to the add-on. External consumers may continue to use stored values. On account recovery, account disablement or removal of the last relevant grant:
+Other services may still accept app passwords after a grant is revoked.
 
-1. Suspend access at downstream services during the change. For recovery or disablement, include all app passwords. For a grant change, include the affected passwords.
-2. Clear the affected hashes and timestamps in the authoritative store, including any old names retained after a rename. Check replication to each mapped directory and invalidate downstream caches and sessions.
-3. Verify that every consumer has stopped accepting the retired credentials. Record the completion time and affected services without recording secrets. Restore access only for eligible users with newly generated credentials.
+- Account recovery or disablement — revoke all app passwords.
+- Loss of the last relevant grant — revoke only the affected passwords.
+
+1. Suspend access to affected services.
+2. Delete the hashes and timestamps from the authoritative store, including copies under old names.
+3. Check replication to every mapped directory. Clear downstream caches and sessions.
+4. Verify that every service rejects the old passwords. Record the services and completion time. Omit secrets.
+5. Restore access only for eligible users with new app passwords.
 
 ### API Routes
 
