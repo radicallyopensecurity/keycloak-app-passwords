@@ -9,9 +9,9 @@
     "open": "cypress open --e2e"
   },
   "devDependencies": {
-    "@types/node": "24.19.2",
+    "@types/node": "26.6.12",
     "cypress": "16.6.0",
-    "typescript": "5.9.3"
+    "typescript": "7.1.2"
   },
   "engines": {
     "node": ">=24"

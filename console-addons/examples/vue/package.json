@@ -14,10 +14,10 @@
   },
   "dependencies": {
     "@radicallyopensecurity/keycloak-console-addons": "file:../../../console-addons-js",
-    "vue": "3.5.43"
+    "vue": "3.5.48"
   },
   "devDependencies": {
-    "@vitejs/plugin-vue": "6.0.10",
+    "@vitejs/plugin-vue": "6.1.2",
     "vite": "7.3.7"
   },
   "engines": {
