@@ -14,13 +14,13 @@
   },
   "dependencies": {
     "@radicallyopensecurity/keycloak-console-addons": "file:../../../console-addons-js",
-    "react": "19.3.0",
-    "react-dom": "19.3.0"
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
   },
   "devDependencies": {
-    "@types/react": "19.3.0",
+    "@types/react": "19.3.4",
     "@types/react-dom": "19.3.0",
-    "typescript": "5.9.3",
+    "typescript": "7.1.2",
     "vite": "7.3.7"
   },
   "engines": {
