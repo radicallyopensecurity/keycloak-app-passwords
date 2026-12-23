@@ -1,4 +1,4 @@
 [tools]
-java = "temurin-27"
+java = "temurin-21"
 maven = "3.10.0"
 node = "24"
