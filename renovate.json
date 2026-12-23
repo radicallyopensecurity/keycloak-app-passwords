@@ -29,6 +29,15 @@
   "separateMajorMinor": false,
   "packageRules": [
     {
+      "description": "Keep the Node.js build runtime on Keycloak's Node 24 line. Review when upgrading Keycloak.",
+      "matchPackageNames": [
+        "node",
+        "actions/node-versions",
+        "docker.io/library/node"
+      ],
+      "allowedVersions": "/^v?24(?:[.-]|$)/"
+    },
+    {
       "matchManagers": [
         "maven"
       ],
@@ -101,6 +110,16 @@
       "groupName": "development dependencies",
       "semanticCommitType": "chore",
       "semanticCommitScope": "dev-deps"
+    },
+    {
+      "description": "Update the Cypress npm package with the binary supplied by the E2E image.",
+      "matchPackageNames": [
+        "cypress",
+        "docker.io/cypress/included"
+      ],
+      "groupName": "CI dependencies",
+      "semanticCommitType": "chore",
+      "semanticCommitScope": "ci"
     },
     {
       "matchPackageNames": [
