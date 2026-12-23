@@ -15,11 +15,11 @@
     "format": "prettier . --write"
   },
   "dependencies": {
-    "@patternfly/react-core": "5.4.14",
-    "@patternfly/react-icons": "5.4.2",
+    "@patternfly/react-core": "6.7.0",
+    "@patternfly/react-icons": "6.7.0",
     "@radicallyopensecurity/keycloak-console-addons": "file:../../console-addons-js",
-    "react": "18.3.1",
-    "react-dom": "18.3.1"
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
   },
   "devDependencies": {
     "@types/node": "22.20.5",

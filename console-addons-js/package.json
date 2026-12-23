@@ -55,7 +55,7 @@
   },
   "dependencies": {
     "@uiw/react-textarea-code-editor": "3.1.2",
-    "@vitejs/plugin-react": "5.2.0",
+    "@vitejs/plugin-react": "6.3.1",
     "ajv": "8.20.0",
     "properties-file": "5.0.7"
   },
