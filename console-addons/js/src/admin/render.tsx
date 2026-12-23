@@ -7,8 +7,8 @@ import {
   hasClient,
   isKnownRealm,
   MAIN,
-  pageFetch,
   pages,
+  realmClient,
   translator,
 } from './console'
 import { currentRoute } from './route'
@@ -132,7 +132,7 @@ export const renderPage = async () => {
       page={page}
       environment={environment}
       realm={realm}
-      fetch={pageFetch(realm)}
+      fetch={realmClient(realm).fetch}
       t={t}
       subpath={subpath}
       navigate={navigate}

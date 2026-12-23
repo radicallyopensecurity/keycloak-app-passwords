@@ -1,4 +1,4 @@
-import { joinPath } from '../utils'
+import { themeResource } from './theme-resource'
 
 type Environment = {
   serverBaseUrl: string
@@ -17,9 +17,10 @@ const tokenFrame = (environment: Environment) => {
 
     iframe.hidden = true
     iframe.title = 'console-addons'
-    iframe.src = joinPath(
+    iframe.src = themeResource(
       environment.resourceUrl,
-      `console-addons/token.html?v=${__BUILD__}`,
+      'console-addons/token.html',
+      __BUILD__,
     )
 
     iframe.addEventListener('load', () => {

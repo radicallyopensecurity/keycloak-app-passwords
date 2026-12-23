@@ -49,43 +49,45 @@ export const translator = messages(
   'admin',
 ).then(translate)
 
-const fetches = new Map<string, ReturnType<typeof authorizedFetch>>()
-
-export const pageFetch = (realm: string) => {
-  let fetch = fetches.get(realm)
-
-  if (!fetch) {
-    fetch = authorizedFetch(
-      tokenEnvironment,
-      environment.adminBaseUrl,
-      joinPath(environment.adminBaseUrl, 'admin/realms', realmPath(realm)),
-    )
-    fetches.set(realm, fetch)
-  }
-
-  return fetch
+type RealmClient = {
+  fetch: ReturnType<typeof authorizedFetch>
+  known?: Promise<boolean | undefined>
 }
 
-const known = new Map<string, Promise<boolean | undefined>>()
+const clients = new Map<string, RealmClient>()
 
-export const isKnownRealm = (realm: string) => {
-  let found = known.get(realm)
+export const realmClient = (realm: string) => {
+  let client = clients.get(realm)
 
-  if (!found) {
-    found = pageFetch(realm)('')
-      .then((response) => {
-        if (response.status === 401) {
-          known.delete(realm)
-          return undefined
-        }
-        return response.ok
-      })
-      .catch(() => {
-        known.delete(realm)
-        return undefined
-      })
-    known.set(realm, found)
+  if (!client) {
+    client = {
+      fetch: authorizedFetch(
+        tokenEnvironment,
+        environment.adminBaseUrl,
+        joinPath(environment.adminBaseUrl, 'admin/realms', realmPath(realm)),
+      ),
+    }
+    clients.set(realm, client)
   }
 
-  return found
+  return client
+}
+
+export const isKnownRealm = (realm: string) => {
+  const client = realmClient(realm)
+  client.known ??= client
+    .fetch('')
+    .then((response) => {
+      if (response.status === 401) {
+        client.known = undefined
+        return undefined
+      }
+      return response.ok
+    })
+    .catch(() => {
+      client.known = undefined
+      return undefined
+    })
+
+  return client.known
 }

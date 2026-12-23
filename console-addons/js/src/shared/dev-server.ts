@@ -1,4 +1,5 @@
 import { isLoopback, joinPath } from '../utils'
+import { themeResource } from './theme-resource'
 
 declare global {
   var consoleAddonsDev: Record<string, string> | undefined
@@ -24,9 +25,6 @@ const devServer = (path: string) => {
   return found
 }
 
-const versioned = (url: string, version?: string) =>
-  version ? `${url}?v=${encodeURIComponent(version)}` : url
-
 export const moduleUrl = (
   resourceUrl: string,
   module: string,
@@ -35,7 +33,7 @@ export const moduleUrl = (
   const dev = devServer(module)
   return dev
     ? joinPath(dev[1], module.slice(dev[0].length))
-    : versioned(joinPath(resourceUrl, module), version)
+    : themeResource(resourceUrl, module, version)
 }
 
 export const styleUrls = (
@@ -45,5 +43,5 @@ export const styleUrls = (
 ) => {
   return styles
     .filter((style) => !devServer(style))
-    .map((style) => versioned(joinPath(resourceUrl, style), version))
+    .map((style) => themeResource(resourceUrl, style, version))
 }
