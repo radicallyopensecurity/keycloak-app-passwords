@@ -49,6 +49,20 @@
       "allowedVersions": "/^21(?:[.+-]|$)/"
     },
     {
+      "description": "Use the Jackson 2 validator while Keycloak supplies Jackson 2.",
+      "matchPackageNames": [
+        "com.networknt:json-schema-validator"
+      ],
+      "allowedVersions": "[2,3)"
+    },
+    {
+      "description": "Keep the React plugin compatible with Vite 7. Upgrade both together for Vite 8.",
+      "matchPackageNames": [
+        "@vitejs/plugin-react"
+      ],
+      "allowedVersions": "5.x"
+    },
+    {
       "description": "Match the PatternFly major used by the Keycloak consoles.",
       "matchPackageNames": [
         "@patternfly/react-core",

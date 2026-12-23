@@ -148,6 +148,7 @@ class AppPasswordIntegrationTest {
                     ClientBuilder.create(CLIENT_ID)
                         .publicClient(true)
                         .fullScopeEnabled(false)
+                        .defaultClientScopes("basic", "roles", "kc-admin-api")
                         .directAccessGrantsEnabled(true)
                         .build()
                 );

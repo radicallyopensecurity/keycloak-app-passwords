@@ -3,7 +3,9 @@ package org.radicallyopensecurity.keycloak.console_addons;
 import java.util.Set;
 import org.keycloak.Config;
 import org.keycloak.models.ClientModel;
+import org.keycloak.models.Constants;
 import org.keycloak.models.RealmModel;
+import org.keycloak.models.utils.KeycloakModelUtils;
 import org.keycloak.protocol.oidc.OIDCLoginProtocol;
 import org.radicallyopensecurity.keycloak.console_addons.dtos.Console;
 
@@ -37,6 +39,12 @@ public final class ConsoleAddonsClients {
         client.setDirectAccessGrantsEnabled(false);
         client.setServiceAccountsEnabled(false);
         client.setFullScopeAllowed(console == Console.ADMIN);
+        if (console == Console.ADMIN) {
+            var scope = KeycloakModelUtils.getClientScopeByName(realm, Constants.KEYCLOAK_ADMIN_API_SCOPE);
+            if (scope != null) {
+                client.addClientScope(scope, true);
+            }
+        }
         client.setRootUrl("${authBaseUrl}");
         client.setRedirectUris(Set.of("/realms/" + realm.getName() + "/console-addons/silent-check-sso"));
         client.setWebOrigins(Set.of("+"));

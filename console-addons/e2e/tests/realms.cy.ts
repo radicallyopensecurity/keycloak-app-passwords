@@ -51,6 +51,15 @@ describe('a realm managed from the master realm', () => {
           failOnStatusCode: false,
           body: {
             clientId: 'console-addons-admin',
+            defaultClientScopes: [
+              'basic',
+              'roles',
+              'web-origins',
+              'profile',
+              'email',
+              'acr',
+              'kc-admin-api',
+            ],
             name: 'Console addons admin',
             publicClient: true,
             standardFlowEnabled: true,
