@@ -43,7 +43,7 @@
     "@patternfly/react-core": "^5.4.14",
     "@patternfly/react-icons": "^5.4.2",
     "react": "^18.3.1 || ^19.0.0",
-    "vite": "^7.0.0"
+    "vite": "^7.0.0 || ^8.0.0"
   },
   "peerDependenciesMeta": {
     "@patternfly/react-core": {
@@ -69,7 +69,7 @@
     "react": "18.3.1",
     "react-dom": "18.3.1",
     "typescript": "7.1.2",
-    "vite": "7.3.8"
+    "vite": "8.4.4"
   },
   "engines": {
     "node": ">=24"
