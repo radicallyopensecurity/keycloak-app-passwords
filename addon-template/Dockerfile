@@ -68,7 +68,7 @@ RUN --mount=type=cache,target=/root/.m2,id=m2,sharing=locked \
 FROM scratch AS build-dev
 COPY --from=compile-dev /out /
 
-FROM docker.io/cypress/included:16.0.0 AS e2e
+FROM docker.io/cypress/included:16.6.0 AS e2e
 WORKDIR /e2e
 COPY addon-template/e2e/package.json addon-template/e2e/package-lock.json ./
 RUN --mount=type=cache,target=/root/.npm,id=npm,sharing=locked \
