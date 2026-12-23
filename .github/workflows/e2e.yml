@@ -1,0 +1,61 @@
+name: End-to-End
+
+on:
+  workflow_dispatch:
+    inputs:
+      component:
+        description: Suite to run
+        required: true
+        type: choice
+        options: [console-addons, app-passwords, account-dashboard, addon-template]
+      keycloak-version:
+        description: Keycloak version, empty for the one in pom.xml
+        required: false
+        type: string
+      console-addons-version:
+        description: console-addons release to test, empty builds it from current ref
+        required: false
+        type: string
+      app-passwords-version:
+        description: app-passwords release to test, empty builds it from current ref
+        required: false
+        type: string
+      account-dashboard-version:
+        description: account-dashboard release to test, empty builds it from current ref
+        required: false
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  e2e:
+    name: End-to-End ${{ inputs.component }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - name: Checkout Repo
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Setup Docker
+        uses: ./.github/actions/setup-docker
+        with:
+          component: ${{ inputs.component }}
+
+      - name: Run End-to-End Tests
+        env:
+          COMPONENT: ${{ inputs.component }}
+          KEYCLOAK_VERSION: ${{ inputs.keycloak-version }}
+          CONSOLE_ADDONS_VERSION: ${{ inputs.console-addons-version }}
+          APP_PASSWORDS_VERSION: ${{ inputs.app-passwords-version }}
+          ACCOUNT_DASHBOARD_VERSION: ${{ inputs.account-dashboard-version }}
+        run: ./.internal/ci/e2e.sh "$COMPONENT"
+
+      - name: Upload Screenshots
+        if: failure()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: e2e-screenshots-${{ inputs.component }}
+          path: ${{ inputs.component }}/e2e/screenshots

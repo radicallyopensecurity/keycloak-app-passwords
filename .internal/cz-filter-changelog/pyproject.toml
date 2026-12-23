@@ -1,0 +1,14 @@
+[build-system]
+requires = ["setuptools"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "cz-filter-changelog"
+version = "0.1.0"
+dependencies = ["commitizen>=4.19"]
+
+[project.entry-points."commitizen.plugin"]
+cz_filter_changelog = "cz_filter_changelog:FilterChangelogCz"
+
+[tool.setuptools]
+py-modules = ["cz_filter_changelog"]

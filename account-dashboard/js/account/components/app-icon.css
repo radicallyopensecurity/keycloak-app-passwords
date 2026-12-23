@@ -1,0 +1,24 @@
+.account-dashboard__icon {
+  width: 32px;
+  height: 32px;
+  flex: none;
+  border-radius: 6px;
+  object-fit: contain;
+}
+
+.account-dashboard__icon.account-dashboard__icon--small {
+  width: 24px;
+  height: 24px;
+  border-radius: 4px;
+  font-size: var(--pf-v5-global--FontSize--sm);
+  vertical-align: middle;
+}
+
+.account-dashboard__letter {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 600;
+  color: var(--pf-v5-global--Color--light-100);
+  background: var(--pf-v5-global--primary-color--100);
+}

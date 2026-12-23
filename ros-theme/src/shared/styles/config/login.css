@@ -1,0 +1,27 @@
+:root {
+  --keycloak-logo-url: url('../logo-on-light.svg');
+  --keycloak-bg-logo-url: url('../background.webp');
+  --keycloak-logo-width: 500px;
+  --keycloak-logo-height: 121px;
+}
+
+.pf-v5-theme-dark {
+  --keycloak-logo-url: url('../logo.svg');
+}
+
+.login-pf body {
+  background-color: var(--ros-background-page);
+  background-image:
+    linear-gradient(var(--ros-background-veil), var(--ros-background-veil)),
+    var(--keycloak-bg-logo-url);
+}
+
+/* Replace the realm heading with the ROS logo in the standard logo slot. */
+#kc-header-wrapper {
+  width: var(--keycloak-logo-width);
+  max-width: 100%;
+  height: var(--keycloak-logo-height);
+  margin-inline: auto;
+  background: var(--keycloak-logo-url) center / contain no-repeat;
+  color: transparent !important;
+}

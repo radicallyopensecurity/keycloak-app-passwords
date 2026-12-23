@@ -1,0 +1,205 @@
+:root,
+.pf-v5-theme-dark {
+  --pf-v5-global--FontFamily--text: var(--ros-font-text);
+  --pf-v5-global--FontFamily--heading: var(--ros-font-text);
+  --pf-v5-global--FontFamily--monospace: var(--ros-font-mono);
+
+  --pf-v5-global--primary-color--100: var(--ros-color-primary);
+  --pf-v5-global--primary-color--200: var(--ros-color-primary-hover);
+  --pf-v5-global--primary-color--dark-100: var(--ros-color-link);
+  --pf-v5-global--primary-color--light-100: var(--ros-color-orange-300);
+  --pf-v5-global--active-color--100: var(--ros-color-link);
+  --pf-v5-global--active-color--200: var(--ros-color-link-hover);
+  --pf-v5-global--active-color--300: var(--ros-color-link);
+  --pf-v5-global--active-color--400: var(--ros-color-link-hover);
+  --pf-v5-global--warning-color--100: var(--ros-color-yellow-600);
+
+  --pf-v5-global--link--Color: var(--ros-color-link);
+  --pf-v5-global--link--Color--hover: var(--ros-color-link-hover);
+  --pf-v5-global--link--Color--visited: var(--ros-color-link);
+  --pf-v5-global--link--Color--dark: var(--ros-color-link);
+  --pf-v5-global--link--Color--dark--hover: var(--ros-color-link-hover);
+  --pf-v5-global--link--Color--light: var(--ros-color-orange-300);
+  --pf-v5-global--link--Color--light--hover: var(--ros-color-orange-200);
+
+  --pf-v5-global--Color--100: var(--ros-color-text);
+  --pf-v5-global--Color--200: var(--ros-color-text-subtle);
+  --pf-v5-global--Color--light-100: var(--ros-color-text-on-dark);
+  --pf-v5-global--Color--light-200: var(--ros-color-text-on-dark);
+}
+
+:root {
+  --pf-v5-global--Color--dark-100: var(--ros-color-text);
+  --pf-v5-global--BackgroundColor--100: var(--ros-background-page);
+  --pf-v5-global--BackgroundColor--light-100: var(--ros-background-page);
+  --pf-v5-global--BackgroundColor--dark-100: var(--ros-background-header);
+  --pf-v5-global--BackgroundColor--dark-300: var(--ros-background-nav);
+}
+
+.pf-v5-theme-dark {
+  --pf-v5-global--primary-color--300: var(--ros-color-primary);
+  --pf-v5-global--primary-color--400: var(--ros-color-on-primary);
+  --pf-v5-global--disabled-color--200: color-mix(
+    in srgb,
+    var(--ros-background-page) 85%,
+    white
+  );
+  --pf-v5-global--BackgroundColor--100: var(--ros-background-page);
+  --pf-v5-global--BackgroundColor--200: var(--ros-background-page);
+  --pf-v5-global--BackgroundColor--300: color-mix(
+    in srgb,
+    var(--ros-background-page) 92%,
+    white
+  );
+  --pf-v5-global--BackgroundColor--400: var(--ros-background-input);
+  --pf-v5-global--BackgroundColor--light-100: var(--ros-background-page);
+  --pf-v5-global--palette--black-1000: var(--ros-background-header);
+}
+
+.pf-v5-c-masthead {
+  --pf-v5-c-masthead--GridTemplateColumns: max-content minmax(0, 1fr)
+    max-content;
+  --pf-v5-c-masthead__content--GridColumn: auto;
+  --pf-v5-c-masthead--BackgroundColor: var(--ros-background-header);
+  --pf-v5-global--Color--100: var(--ros-color-header-text);
+  --pf-v5-global--Color--200: var(--ros-color-header-text);
+  --pf-v5-global--Color--light-100: var(--ros-color-header-text);
+  --pf-v5-global--Color--light-200: var(--ros-color-header-text);
+  --pf-v5-global--BorderColor--light-100: var(--ros-color-header-text);
+  background-color: var(--ros-background-header);
+  color: var(--ros-color-header-text);
+  border-bottom: 3px solid var(--ros-color-header-rule);
+}
+
+.pf-v5-c-masthead .pf-v5-c-toolbar__item.pf-m-overflow-menu {
+  margin-left: 0;
+}
+
+.pf-v5-c-masthead__content > .pf-v5-c-toolbar {
+  background-color: var(--ros-background-header);
+}
+
+.pf-v5-c-page__sidebar {
+  --pf-v5-c-page__sidebar--BackgroundColor: var(--ros-background-nav);
+  --pf-v5-global--Color--100: var(--ros-color-nav-text);
+  --pf-v5-global--Color--200: var(--ros-color-nav-text);
+  --pf-v5-global--Color--light-100: var(--ros-color-nav-text);
+  --pf-v5-global--Color--light-200: var(--ros-color-nav-text);
+  --pf-v5-c-nav__link--Color: var(--ros-color-nav-text);
+  --pf-v5-c-nav__link--hover--Color: var(--ros-color-nav-text);
+  --pf-v5-c-nav__link--focus--Color: var(--ros-color-nav-text);
+  --pf-v5-c-nav__link--active--Color: var(--ros-color-nav-current-text);
+  --pf-v5-c-nav__link--m-current--Color: var(--ros-color-nav-current-text);
+  --pf-v5-c-nav__section-title--Color: var(--ros-color-nav-text);
+  --pf-v5-c-nav__toggle--Color: var(--ros-color-nav-text);
+  background-color: var(--ros-background-nav);
+  border-right: 1px solid var(--ros-color-nav-edge);
+  color: var(--ros-color-nav-text);
+}
+
+.pf-v5-c-page__sidebar .pf-v5-c-nav__section-title,
+.pf-v5-c-page__sidebar .pf-v5-c-nav__link,
+.pf-v5-c-page__sidebar-body h2 {
+  color: var(--ros-color-nav-text);
+}
+
+.pf-v5-c-nav__section-title {
+  border-color: var(--ros-color-nav-edge);
+}
+
+.pf-v5-c-nav__link.pf-m-current,
+.pf-v5-c-nav__link.pf-m-current:hover {
+  background-color: var(--ros-color-nav-current);
+  color: var(--ros-color-nav-current-text);
+  box-shadow: inset 3px 0 0 var(--ros-color-nav-current-mark);
+  font-weight: 600;
+}
+
+.pf-v5-c-nav__link:hover,
+.pf-v5-c-nav__link:focus {
+  background-color: var(--ros-color-nav-current);
+  color: var(--ros-color-nav-text);
+}
+
+.pf-v5-c-nav__item.pf-m-expandable:before,
+.pf-v5-c-nav__link:before,
+.pf-v5-c-nav__link:after {
+  border: none;
+}
+
+.pf-v5-c-nav .pf-v5-c-divider {
+  --pf-v5-c-divider--after--BackgroundColor: var(--ros-color-nav-edge);
+}
+
+:root .pf-v5-c-button {
+  --pf-v5-c-button--m-primary--BackgroundColor: var(--ros-color-primary);
+  --pf-v5-c-button--m-primary--hover--BackgroundColor: var(
+    --ros-color-primary-hover
+  );
+  --pf-v5-c-button--m-primary--focus--BackgroundColor: var(
+    --ros-color-primary-hover
+  );
+  --pf-v5-c-button--m-primary--active--BackgroundColor: var(
+    --ros-color-primary-hover
+  );
+  --pf-v5-c-button--m-primary--Color: var(--ros-color-on-primary);
+  --pf-v5-c-button--m-primary--hover--Color: var(--ros-color-on-primary);
+  --pf-v5-c-button--m-primary--focus--Color: var(--ros-color-on-primary);
+  --pf-v5-c-button--m-primary--active--Color: var(--ros-color-on-primary);
+  --pf-v5-c-button--m-secondary--Color: var(--ros-color-link);
+  --pf-v5-c-button--m-secondary--hover--Color: var(--ros-color-link-hover);
+  --pf-v5-c-button--m-secondary--focus--Color: var(--ros-color-link-hover);
+  --pf-v5-c-button--m-secondary--active--Color: var(--ros-color-link-hover);
+  --pf-v5-c-button--m-secondary--after--BorderColor: var(--ros-color-link);
+  --pf-v5-c-button--m-secondary--hover--after--BorderColor: var(
+    --ros-color-link-hover
+  );
+}
+
+.pf-v5-c-menu-toggle.pf-m-primary {
+  --pf-v5-c-menu-toggle--m-primary--BackgroundColor: var(--ros-color-primary);
+  --pf-v5-c-menu-toggle--m-primary--Color: var(--ros-color-on-primary);
+  --pf-v5-c-menu-toggle--m-primary--hover--BackgroundColor: var(
+    --ros-color-primary-hover
+  );
+  --pf-v5-c-menu-toggle--m-primary--hover--Color: var(--ros-color-on-primary);
+}
+
+.pf-v5-c-tabs__item.pf-m-action::after,
+.pf-v5-c-tabs__link::after {
+  --pf-v5-c-tabs__link--after--BorderColor: var(--ros-color-primary);
+}
+
+.pf-v5-c-label.pf-m-blue {
+  --pf-v5-c-label--m-blue--BackgroundColor: var(--ros-color-label);
+  --pf-v5-c-label--m-blue__content--Color: var(--ros-color-label-text);
+  --pf-v5-c-label--m-blue__icon--Color: var(--ros-color-label-text);
+  --pf-v5-c-label--m-blue__content--before--BorderColor: var(
+    --ros-color-label-edge
+  );
+}
+
+input[type='checkbox'] {
+  accent-color: var(--ros-color-primary);
+}
+
+.pf-v5-c-switch__input:checked ~ .pf-v5-c-switch__toggle {
+  background-color: var(--ros-color-primary);
+}
+
+img.keycloak__pageheader_brand,
+.pf-v5-c-masthead__brand > img {
+  height: 56px;
+}
+
+:root:not(.pf-v5-theme-dark) img.keycloak__pageheader_brand,
+:root:not(.pf-v5-theme-dark) img.keycloak__dashboard_icon,
+:root:not(.pf-v5-theme-dark) .pf-v5-c-masthead__brand > img {
+  content: url('../logo-on-light.svg');
+}
+
+:root:not(.pf-v5-theme-dark) .pf-v5-c-tooltip {
+  --pf-v5-c-tooltip__content--BackgroundColor: var(--ros-color-paper-950);
+  --pf-v5-c-tooltip__content--Color: var(--ros-color-paper-50);
+  --pf-v5-c-tooltip__arrow--BackgroundColor: var(--ros-color-paper-950);
+}

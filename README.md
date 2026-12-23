@@ -1,81 +1,59 @@
-# keycloak-app-passwords
+<div align="center">
+  <img src=".internal/assets/logo.svg" alt="" width="480" align="center" />
+  <h1 align="center">Keycloak Extensions</h1>
 
-[![Release](https://github.com/radicallyopensecurity/keycloak-app-passwords/actions/workflows/push-main.yml/badge.svg)](https://github.com/radicallyopensecurity/keycloak-app-passwords/actions/workflows/push-main.yml)
+  <p>
+    Monorepo containing <a href="https://keycloak.org">Keycloak</a> extensions maintained by <a href="https://radicallyopensecurity.com">Radically Open Security</a>.
+  </p>
 
-Generate app specific passwords in `Keycloak`.
+  <p>
+    Visit <a href="https://radicallyopensecurity.com">radicallyopensecurity.com</a> to learn more about us.
+  </p>
+</div>
 
-![app-passwords](https://github.com/user-attachments/assets/7c87da49-17fc-414c-baab-2ffc0c81d117)
+---
 
-## Dependencies
+## Contents
 
-- Java 17
-- Maven
-- NodeJS >= 18
-- NPM
-- Make
-- Docker
-
-## Description
-
-This extension comes in 2 packages:
-
-- [Java Extension](./extension/README.md): A `Keycloak` extension that adds API routes to manage app passwords.
-- [Keycloakify Theme](./theme/README.md): A `keycloakify` based theme that allows users to manage their app passwords.
-
-## Usage
-
-For running the packages, see the `README` docs for each package.
-
-To run the extension and theme together, you can use or base your deployment off the [`docker-compose`](./extension/docker-compose.yml) file in the `extension` folder.
-
-> WARNING: The `docker-compose` file is extremely insecure and should only be used in development.
-
-The important parts in the `docker-compose` file are the volume mounts:
-
-```yml
-volumes:
-  - ./extension/target/keycloak-app-passwords-DEV.jar:/opt/keycloak/providers/keycloak-app-passwords-DEV.jar
-  - ./extension/target/keycloak-app-passwords.config.json:/opt/keycloak/providers/keycloak-app-passwords.config.json
-  - ./theme/dist/theme/keycloak-app-passwords:/opt/keycloak/themes/keycloak-app-passwords
-```
-
-Placing the built extension, its config and the theme in the `/opt/keycloak/{providers,themes}` will load the extension and the theme. After starting `Keycloak`, you should then set the `theme` in `realm settings` to `keycloak-app-passwords`.
-
-You can also place the theme `jar` file in `/opt/keycloak/providers` to make the theme available in `Keycloak`.
-
-If you're already using a custom theme, then the only way to add the theme extensions from this repo is to copy and paste the files from the [`theme`](./theme/) folder into your own theme.
-
-`Keycloak` and `keycloakify` do not offer methods to make this any easier. Anything clever to track this repo and merge with your custom theme will have to come from your side.
+| Component                                  | Description                                                                |
+| ------------------------------------------ | -------------------------------------------------------------------------- |
+| [`console-addons`](./console-addons)       | A framework for composable Keycloak UI add-ons                             |
+| [`console-addons-js`](./console-addons-js) | JavaScript toolchain for building pages in Console Addons                  |
+| [`account-dashboard`](./account-dashboard) | Add-on: Show quick links to your apps in the Keycloak account console.     |
+| [`app-passwords`](./app-passwords)         | Add-on: Self-service secure app passwords for Keycloak users.              |
+| [`addon-template`](./addon-template)       | A starting point for add-ons with pages in the account and admin consoles. |
+| [`ros-theme`](./ros-theme)                 | The Radically Open Security theme for Keycloak                             |
 
 ## Development
 
-See [`theme`](./theme/README.md) on how to run the theme in development mode.
+See each component's README for its development setup.
 
-See [`extension`](./extension/README.md) on how to run the extension in development mode.
+Every component has a `Dockerfile` with the stages:
 
-In both setups:
+- `lint`
+- `build`
+- `test`
 
-- The theme and extension are loaded into `Keycloak`.
-- You can attach a debugger to the keycloak extension on port `8787`.
-
-It's most convenient to work in the specific package that you're working on.
-
-In the `extension` setup you won't have live reload when editing the theme. In the `theme` setup, you'll have slower rebuilds when you change something in the extension.
-
-To test the `OpenLDAP` integration you'll have to use the `extension` package.
-
-## Build
+As well as an `e2e` script that targets a specific extension. They can be run from the repository root:
 
 ```sh
-# build for prod
-make
-
-# install dependencies for dev
-make install
-# build for dev
-make build-dev
+docker build --target lint -f app-passwords/Dockerfile .
+docker build --target build -f app-passwords/Dockerfile --output type=local,dest=. .
+docker build --target test -f app-passwords/Dockerfile .
+./.internal/ci/e2e.sh app-passwords
 ```
+
+`e2e.sh` runs the browser tests against `Keycloak` on port `8080`.
+
+The versions to test can be controlled through environment variables:
+
+- `KEYCLOAK_VERSION`
+- `CONSOLE_ADDONS_VERSION`
+- `APP_PASSWORDS_VERSION`
+- `ACCOUNT_DASHBOARD_VERSION`
+
+Commits follow [Conventional Commits](https://www.conventionalcommits.org) and linting on commit messages is enforced.
 
 ## License
 
-[LGPL-3.0](./LICENSE.md)
+[GPL-3.0](./LICENSE.md)

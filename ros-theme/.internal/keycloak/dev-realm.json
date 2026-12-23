@@ -1,0 +1,20 @@
+{
+  "realm": "dev",
+  "enabled": true,
+  "loginTheme": "keycloak-ros-theme",
+  "accountTheme": "keycloak-ros-theme",
+  "adminTheme": "keycloak-ros-theme",
+  "users": [
+    {
+      "username": "dev",
+      "enabled": true,
+      "email": "dev@example.org",
+      "emailVerified": true,
+      "firstName": "ROS",
+      "lastName": "User",
+      "credentials": [{ "type": "password", "value": "dev", "temporary": false }],
+      "realmRoles": ["default-roles-dev"],
+      "clientRoles": { "realm-management": ["realm-admin"] }
+    }
+  ]
+}

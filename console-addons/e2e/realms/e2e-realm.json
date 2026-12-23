@@ -1,0 +1,129 @@
+{
+  "realm": "e2e",
+  "enabled": true,
+  "accountTheme": "keycloak-console-addons",
+  "groups": [
+    {
+      "name": "staff",
+      "clientRoles": {
+        "addon-examples": ["user-react-bundled"]
+      }
+    }
+  ],
+  "users": [
+    {
+      "username": "e2e",
+      "enabled": true,
+      "email": "e2e@example.org",
+      "emailVerified": true,
+      "firstName": "E2E",
+      "lastName": "User",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "e2e",
+          "temporary": false
+        }
+      ],
+      "clientRoles": {
+        "realm-management": ["realm-admin"]
+      },
+      "realmRoles": ["default-roles-e2e"],
+      "groups": ["/staff"]
+    },
+    {
+      "username": "e2e-viewer",
+      "enabled": true,
+      "email": "e2e-viewer@example.org",
+      "emailVerified": true,
+      "firstName": "E2E",
+      "lastName": "Viewer",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "e2e-viewer",
+          "temporary": false
+        }
+      ],
+      "clientRoles": {
+        "realm-management": ["view-users", "query-users", "query-groups"],
+        "addon-examples": ["admin-react-bundled"]
+      },
+      "realmRoles": ["default-roles-e2e"]
+    },
+    {
+      "username": "e2e-manager",
+      "enabled": true,
+      "email": "e2e-manager@example.org",
+      "emailVerified": true,
+      "firstName": "E2E",
+      "lastName": "Manager",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "e2e-manager",
+          "temporary": false
+        }
+      ],
+      "clientRoles": {
+        "realm-management": ["realm-admin"]
+      },
+      "realmRoles": ["default-roles-e2e"]
+    }
+  ],
+  "clients": [
+    {
+      "clientId": "console-addons",
+      "name": "Console addons",
+      "publicClient": true,
+      "standardFlowEnabled": true,
+      "directAccessGrantsEnabled": false,
+      "fullScopeAllowed": false,
+      "rootUrl": "${authBaseUrl}",
+      "redirectUris": ["/realms/e2e/console-addons/silent-check-sso"],
+      "webOrigins": ["+"],
+      "attributes": {
+        "pkce.code.challenge.method": "S256"
+      }
+    },
+    {
+      "clientId": "console-addons-admin",
+      "name": "Console addons admin",
+      "publicClient": true,
+      "standardFlowEnabled": true,
+      "directAccessGrantsEnabled": false,
+      "rootUrl": "${authBaseUrl}",
+      "redirectUris": ["/realms/e2e/console-addons/silent-check-sso"],
+      "webOrigins": ["+"],
+      "attributes": {
+        "pkce.code.challenge.method": "S256"
+      }
+    },
+    {
+      "clientId": "addon-examples",
+      "name": "Examples",
+      "publicClient": true,
+      "standardFlowEnabled": false,
+      "implicitFlowEnabled": false,
+      "directAccessGrantsEnabled": false,
+      "serviceAccountsEnabled": false,
+      "fullScopeAllowed": false
+    }
+  ],
+  "adminTheme": "keycloak-console-addons",
+  "roles": {
+    "client": {
+      "addon-examples": [
+        {
+          "name": "admin-react-shared"
+        },
+        {
+          "name": "admin-react-bundled"
+        },
+        {
+          "name": "user-react-bundled"
+        }
+      ]
+    }
+  }
+}

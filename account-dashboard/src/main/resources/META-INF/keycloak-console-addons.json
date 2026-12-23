@@ -1,0 +1,25 @@
+{
+  "$schema": "https://unpkg.com/@radicallyopensecurity/keycloak-console-addons/schema.json",
+  "pages": [
+    {
+      "console": "account",
+      "id": "account-dashboard",
+      "label": "accountDashboardTitle",
+      "module": "keycloak-account-dashboard/account/account-dashboard.js",
+      "styles": ["keycloak-account-dashboard/pages.css"],
+      "index": true,
+      "order": 0,
+      "enabledBy": "account-dashboard.account",
+      "roles": ["addon-account-dashboard/user-*"]
+    },
+    {
+      "console": "admin",
+      "id": "account-dashboard",
+      "label": "accountDashboardAdminTitle",
+      "module": "keycloak-account-dashboard/admin/account-dashboard.js",
+      "styles": ["keycloak-account-dashboard/pages.css"],
+      "order": 10,
+      "roles": ["addon-account-dashboard/admin-*"]
+    }
+  ]
+}

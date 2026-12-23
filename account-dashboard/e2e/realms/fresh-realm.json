@@ -1,0 +1,56 @@
+{
+  "realm": "fresh",
+  "enabled": true,
+  "accountTheme": "keycloak-console-addons",
+  "adminTheme": "keycloak-console-addons",
+  "users": [
+    {
+      "username": "e2e",
+      "enabled": true,
+      "email": "e2e@example.org",
+      "emailVerified": true,
+      "firstName": "E2E",
+      "lastName": "User",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "e2e",
+          "temporary": false
+        }
+      ],
+      "realmRoles": ["default-roles-fresh"],
+      "clientRoles": {
+        "realm-management": ["realm-admin"]
+      }
+    }
+  ],
+  "clients": [
+    {
+      "clientId": "console-addons",
+      "name": "Console addons",
+      "publicClient": true,
+      "standardFlowEnabled": true,
+      "directAccessGrantsEnabled": false,
+      "fullScopeAllowed": false,
+      "rootUrl": "${authBaseUrl}",
+      "redirectUris": ["/realms/fresh/console-addons/silent-check-sso"],
+      "webOrigins": ["+"],
+      "attributes": {
+        "pkce.code.challenge.method": "S256"
+      }
+    },
+    {
+      "clientId": "console-addons-admin",
+      "name": "Console addons admin",
+      "publicClient": true,
+      "standardFlowEnabled": true,
+      "directAccessGrantsEnabled": false,
+      "rootUrl": "${authBaseUrl}",
+      "redirectUris": ["/realms/fresh/console-addons/silent-check-sso"],
+      "webOrigins": ["+"],
+      "attributes": {
+        "pkce.code.challenge.method": "S256"
+      }
+    }
+  ]
+}

@@ -1,0 +1,112 @@
+name: Release
+
+on:
+  push:
+    tags: ['release-*']
+  workflow_dispatch:
+    inputs:
+      release:
+        description: Release tag to release again, for example release-2026-10-13
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ inputs.release || github.ref_name }}
+  cancel-in-progress: false
+
+env:
+  RELEASE: ${{ inputs.release || github.ref_name }}
+
+jobs:
+  tags:
+    name: Tags
+    runs-on: ubuntu-latest
+    outputs:
+      tags: ${{ steps.tags.outputs.tags }}
+      package: ${{ steps.tags.outputs.package }}
+    steps:
+      - name: Checkout Repo
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+          ref: refs/tags/${{ env.RELEASE }}
+
+      - name: Find Component Tags
+        id: tags
+        run: |
+          TAGS="$(./.internal/ci/release-tags.sh "$RELEASE")"
+          echo "tags=$TAGS" >> "$GITHUB_OUTPUT"
+          echo "package=$(jq -r '[.[] | select(startswith("console-addons-js-"))] | first // ""' <<< "$TAGS")" >> "$GITHUB_OUTPUT"
+
+  publish-package:
+    name: Publish Package
+    runs-on: ubuntu-latest
+    needs: [tags]
+    if: ${{ needs.tags.outputs.package != '' }}
+    environment: npm
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - name: Checkout Repo
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          ref: refs/tags/${{ needs.tags.outputs.package }}
+
+      - name: Setup Node
+        uses: ./.github/actions/setup-node
+        with:
+          registry-url: 'https://registry.npmjs.org'
+          scope: '@radicallyopensecurity'
+
+      - name: Publish Package
+        env:
+          TAG: ${{ needs.tags.outputs.package }}
+        run: ./.internal/ci/publish-package.sh "${TAG#console-addons-js-}"
+
+  release:
+    name: ${{ matrix.tag }}
+    runs-on: ubuntu-latest
+    needs: [tags, publish-package]
+    if: ${{ !failure() && !cancelled() && needs.tags.outputs.tags != '[]' }}
+    permissions:
+      contents: write
+    strategy:
+      fail-fast: false
+      matrix:
+        tag: ${{ fromJSON(needs.tags.outputs.tags) }}
+    steps:
+      - name: Checkout Repo
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+          ref: refs/tags/${{ matrix.tag }}
+
+      - name: Setup Python
+        uses: ./.github/actions/setup-python
+
+      - name: Setup Docker
+        if: ${{ !startsWith(matrix.tag, 'console-addons-js-') }}
+        uses: ./.github/actions/setup-docker
+        with:
+          component: release
+
+      - name: Build Jar
+        if: ${{ !startsWith(matrix.tag, 'console-addons-js-') }}
+        env:
+          TAG: ${{ matrix.tag }}
+        run: ./.internal/ci/build-release.sh "${TAG%-*}" "${TAG##*-}"
+
+      - name: Create Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ matrix.tag }}
+        run: |
+          shopt -s nullglob
+          ./.internal/ci/release-create.sh "$TAG" release/*.jar

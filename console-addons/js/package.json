@@ -1,0 +1,31 @@
+{
+  "name": "keycloak-console-addons-loader",
+  "version": "0.0.0",
+  "private": true,
+  "description": "The scripts the keycloak-console-addons theme adds to the stock consoles",
+  "type": "module",
+  "license": "GPL-3.0-only",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/radicallyopensecurity/keycloak-extensions",
+    "directory": "console-addons"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json && vite build",
+    "watch": "vite build --watch"
+  },
+  "devDependencies": {
+    "@radicallyopensecurity/keycloak-console-addons": "file:../../console-addons-js",
+    "@types/node": "22.20.5",
+    "@types/react": "18.3.31",
+    "@types/react-dom": "18.3.7",
+    "keycloak-js": "26.2.2",
+    "react": "18.3.1",
+    "react-dom": "18.3.1",
+    "typescript": "5.9.3",
+    "vite": "7.3.7"
+  },
+  "engines": {
+    "node": ">=24"
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "themes": [
+    {
+      "name": "example-css-only",
+      "types": ["account", "admin"]
+    }
+  ]
+}

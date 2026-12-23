@@ -1,0 +1,24 @@
+{
+  "$schema": "https://unpkg.com/@radicallyopensecurity/keycloak-console-addons/schema.json",
+  "pages": [
+    {
+      "console": "account",
+      "id": "template",
+      "label": "templateTitle",
+      "module": "keycloak-addon-template/account/template.js",
+      "styles": ["keycloak-addon-template/pages.css"],
+      "order": 50,
+      "enabledBy": "template.account",
+      "roles": ["addon-template/user-*"]
+    },
+    {
+      "console": "admin",
+      "id": "template",
+      "label": "templateAdminTitle",
+      "module": "keycloak-addon-template/admin/template.js",
+      "styles": ["keycloak-addon-template/pages.css"],
+      "order": 50,
+      "roles": ["addon-template/admin-*"]
+    }
+  ]
+}

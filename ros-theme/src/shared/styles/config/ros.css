@@ -1,0 +1,127 @@
+:root {
+  --ros-color-neutral-white: #ffffff;
+  --ros-color-neutral-50: #f8f8f8;
+  --ros-color-neutral-100: #e6e6e6;
+  --ros-color-neutral-200: #cccccc;
+  --ros-color-neutral-300: #b3b3b3;
+  --ros-color-neutral-400: #999999;
+  --ros-color-neutral-500: #7f7f7f;
+  --ros-color-neutral-600: #666666;
+  --ros-color-neutral-700: #4d4d4d;
+  --ros-color-neutral-800: #333333;
+  --ros-color-neutral-900: #242424;
+  --ros-color-neutral-950: #121212;
+  --ros-color-neutral-black: #000000;
+
+  --ros-color-paper-50: #f7f6f4;
+  --ros-color-paper-100: #f3f1ee;
+  --ros-color-paper-200: #e4e0da;
+  --ros-color-paper-400: #8a8580;
+  --ros-color-paper-700: #5c5853;
+  --ros-color-paper-900: #2b2925;
+  --ros-color-paper-950: #1b1b1b;
+
+  --ros-color-ember-50: #f1e6de;
+  --ros-color-ember-100: #e3d4c9;
+  --ros-color-ember-200: #c9b8aa;
+  --ros-color-ember-500: #7a6a5e;
+  --ros-color-ember-700: #36251c;
+  --ros-color-ember-750: #2f2114;
+  --ros-color-ember-800: #2a1f18;
+  --ros-color-ember-850: #231812;
+  --ros-color-ember-900: #211812;
+  --ros-color-ember-925: #1b120e;
+  --ros-color-ember-950: #17110d;
+
+  --ros-color-orange-50: #fff3df;
+  --ros-color-orange-100: #ffe29a;
+  --ros-color-orange-200: #ffc467;
+  --ros-color-orange-300: #ff9f3e;
+  --ros-color-orange-400: #ff7a26;
+  --ros-color-orange-500: #ff6320;
+  --ros-color-orange-600: #d4551f;
+  --ros-color-orange-700: #a3401b;
+  --ros-color-orange-800: #793016;
+  --ros-color-orange-900: #692a15;
+  --ros-color-orange-950: #4f2114;
+
+  --ros-color-yellow-50: #fffff0;
+  --ros-color-yellow-100: #fefcc7;
+  --ros-color-yellow-200: #fef79a;
+  --ros-color-yellow-300: #fef066;
+  --ros-color-yellow-400: #ffeb3b;
+  --ros-color-yellow-500: #ffe600;
+  --ros-color-yellow-600: #e6d400;
+  --ros-color-yellow-700: #ccc000;
+  --ros-color-yellow-800: #b3aa00;
+  --ros-color-yellow-900: #999400;
+  --ros-color-yellow-950: #666100;
+
+  --ros-font-sans: 'Source Sans 3', 'Source Sans Pro', sans-serif;
+  --ros-font-serif: 'Source Serif 4', 'Source Serif Pro', serif;
+  --ros-font-mono: 'Source Code Pro', ui-monospace, Menlo, Consolas, monospace;
+
+  --ros-color-brand: var(--ros-color-orange-500);
+
+  --ros-background-page: var(--ros-color-neutral-white);
+  --ros-background-input: var(--ros-color-neutral-white);
+  --ros-background-header: var(--ros-color-paper-100);
+  --ros-background-nav: var(--ros-color-paper-100);
+  --ros-background-card: var(--ros-color-neutral-white);
+  --ros-background-veil: transparent;
+  --ros-color-header-text: var(--ros-color-paper-950);
+  --ros-color-header-rule: var(--ros-color-orange-500);
+  --ros-color-nav-text: var(--ros-color-paper-900);
+  --ros-color-nav-edge: var(--ros-color-paper-200);
+  --ros-color-nav-current: var(--ros-color-paper-200);
+  --ros-color-nav-current-text: var(--ros-color-orange-700);
+  --ros-color-nav-current-mark: var(--ros-color-orange-500);
+  --ros-color-text: var(--ros-color-paper-950);
+  --ros-color-text-subtle: var(--ros-color-paper-700);
+  --ros-color-text-on-dark: var(--ros-color-paper-100);
+  --ros-color-rule: var(--ros-color-paper-950);
+  --ros-color-input-line: var(--ros-color-paper-400);
+  --ros-color-link: var(--ros-color-orange-700);
+  --ros-color-link-hover: var(--ros-color-orange-800);
+  --ros-color-primary: var(--ros-color-orange-500);
+  --ros-color-primary-hover: var(--ros-color-orange-400);
+  --ros-color-on-primary: var(--ros-color-paper-950);
+  --ros-color-label: var(--ros-color-orange-50);
+  --ros-color-label-text: var(--ros-color-orange-800);
+  --ros-color-label-edge: var(--ros-color-orange-200);
+  --ros-color-scanline: rgba(27, 27, 27, 0.035);
+  --ros-color-glow: transparent;
+  --ros-font-text: var(--ros-font-sans);
+
+  --keycloak-card-top-color: var(--ros-color-primary);
+}
+
+.pf-v5-theme-dark {
+  --ros-background-page: var(--ros-color-ember-950);
+  --ros-background-input: var(--ros-color-ember-800);
+  --ros-background-header: var(--ros-color-ember-925);
+  --ros-background-nav: var(--ros-color-ember-850);
+  --ros-background-card: var(--ros-color-ember-900);
+  --ros-background-veil: rgba(23, 17, 13, 0.62);
+  --ros-color-header-text: var(--ros-color-ember-50);
+  --ros-color-nav-text: var(--ros-color-ember-100);
+  --ros-color-nav-edge: var(--ros-color-ember-700);
+  --ros-color-nav-current: var(--ros-color-ember-700);
+  --ros-color-nav-current-text: var(--ros-color-neutral-white);
+  --ros-color-nav-current-mark: var(--ros-color-orange-400);
+  --ros-color-text: var(--ros-color-ember-50);
+  --ros-color-text-subtle: var(--ros-color-ember-200);
+  --ros-color-text-on-dark: var(--ros-color-ember-50);
+  --ros-color-rule: var(--ros-color-ember-50);
+  --ros-color-input-line: var(--ros-color-ember-500);
+  --ros-color-link: var(--ros-color-orange-300);
+  --ros-color-link-hover: var(--ros-color-orange-200);
+  --ros-color-primary: var(--ros-color-orange-400);
+  --ros-color-primary-hover: var(--ros-color-orange-300);
+  --ros-color-on-primary: var(--ros-color-ember-950);
+  --ros-color-label: var(--ros-color-ember-750);
+  --ros-color-label-text: var(--ros-color-orange-200);
+  --ros-color-label-edge: var(--ros-color-orange-800);
+  --ros-color-scanline: rgba(255, 138, 76, 0.05);
+  --ros-color-glow: rgba(255, 138, 76, 0.35);
+}

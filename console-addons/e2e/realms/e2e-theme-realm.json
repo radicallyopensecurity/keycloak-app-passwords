@@ -1,0 +1,56 @@
+{
+  "realm": "e2e-theme",
+  "enabled": true,
+  "accountTheme": "example-css-only",
+  "users": [
+    {
+      "username": "e2e",
+      "enabled": true,
+      "email": "e2e@example.org",
+      "emailVerified": true,
+      "firstName": "E2E",
+      "lastName": "User",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "e2e",
+          "temporary": false
+        }
+      ],
+      "clientRoles": {
+        "realm-management": ["realm-admin"]
+      },
+      "realmRoles": ["default-roles-e2e-theme"]
+    }
+  ],
+  "clients": [
+    {
+      "clientId": "console-addons",
+      "name": "Console addons",
+      "publicClient": true,
+      "standardFlowEnabled": true,
+      "directAccessGrantsEnabled": false,
+      "fullScopeAllowed": false,
+      "rootUrl": "${authBaseUrl}",
+      "redirectUris": ["/realms/e2e-theme/console-addons/silent-check-sso"],
+      "webOrigins": ["+"],
+      "attributes": {
+        "pkce.code.challenge.method": "S256"
+      }
+    },
+    {
+      "clientId": "console-addons-admin",
+      "name": "Console addons admin",
+      "publicClient": true,
+      "standardFlowEnabled": true,
+      "directAccessGrantsEnabled": false,
+      "rootUrl": "${authBaseUrl}",
+      "redirectUris": ["/realms/e2e-theme/console-addons/silent-check-sso"],
+      "webOrigins": ["+"],
+      "attributes": {
+        "pkce.code.challenge.method": "S256"
+      }
+    }
+  ],
+  "adminTheme": "example-css-only"
+}

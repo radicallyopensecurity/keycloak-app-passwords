@@ -1,0 +1,49 @@
+{
+  "version": 1,
+  "enabled": true,
+  "settings": {
+    "showIcon": true,
+    "showName": true,
+    "showDescription": true,
+    "collapsibleCategories": true
+  },
+  "apps": [
+    {
+      "type": "category",
+      "name": "Communication",
+      "apps": [
+        {
+          "type": "custom",
+          "id": "mail",
+          "name": "Mail",
+          "url": "https://mail.example.com",
+          "description": "Webmail",
+          "restricted": true
+        }
+      ]
+    },
+    {
+      "type": "category",
+      "name": "Documents",
+      "apps": [
+        {
+          "type": "custom",
+          "id": "docs",
+          "name": "Docs",
+          "url": "https://docs.example.com"
+        },
+        {
+          "type": "client",
+          "id": "wiki",
+          "clientId": "wiki",
+          "clientRoles": ["reader"]
+        },
+        {
+          "type": "client",
+          "id": "no-home",
+          "clientId": "no-home"
+        }
+      ]
+    }
+  ]
+}

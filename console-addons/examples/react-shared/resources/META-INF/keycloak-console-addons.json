@@ -1,0 +1,22 @@
+{
+  "$schema": "https://unpkg.com/@radicallyopensecurity/keycloak-console-addons/schema.json",
+  "pages": [
+    {
+      "console": "account",
+      "id": "react-shared",
+      "label": "exampleReactSharedTitle",
+      "module": "example-react-shared/account/react-shared.js",
+      "order": 10,
+      "enabledBy": "example-react-shared.config"
+    },
+    {
+      "console": "admin",
+      "id": "react-shared",
+      "label": "exampleReactSharedTitle",
+      "group": "examplesGroup",
+      "module": "example-react-shared/admin/react-shared.js",
+      "order": 10,
+      "roles": ["addon-examples/admin-react-shared"]
+    }
+  ]
+}

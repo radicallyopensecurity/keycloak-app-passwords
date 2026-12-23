@@ -1,0 +1,29 @@
+{
+  "name": "example-react-bundled",
+  "private": true,
+  "type": "module",
+  "description": "Pages that bring their own react, a version the console does not have",
+  "license": "GPL-3.0-only",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/radicallyopensecurity/keycloak-extensions",
+    "directory": "console-addons/examples/react-bundled"
+  },
+  "scripts": {
+    "build": "tsc --noEmit && vite build"
+  },
+  "dependencies": {
+    "@radicallyopensecurity/keycloak-console-addons": "file:../../../console-addons-js",
+    "react": "19.3.0",
+    "react-dom": "19.3.0"
+  },
+  "devDependencies": {
+    "@types/react": "19.3.0",
+    "@types/react-dom": "19.3.0",
+    "typescript": "5.9.3",
+    "vite": "7.3.7"
+  },
+  "engines": {
+    "node": ">=24"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "$schema": "https://unpkg.com/@radicallyopensecurity/keycloak-console-addons/schema.json",
+  "pages": [
+    {
+      "console": "account",
+      "id": "vue",
+      "label": "exampleVueTitle",
+      "module": "example-vue/account/vue.js",
+      "order": 30,
+      "index": true
+    },
+    {
+      "console": "admin",
+      "id": "vue",
+      "label": "exampleVueTitle",
+      "group": "examplesGroup",
+      "module": "example-vue/admin/vue.js",
+      "order": 30
+    }
+  ]
+}

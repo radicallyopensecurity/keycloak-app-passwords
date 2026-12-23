@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "enabled": true,
+  "greeting": "Welcome",
+  "notices": [
+    { "id": "maintenance", "text": "Maintenance on Saturday." },
+    { "id": "staff", "text": "The staff meeting moved.", "restricted": true }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "name": "example-react-shared",
+  "private": true,
+  "type": "module",
+  "description": "Pages on the console's own react, with patternfly",
+  "license": "GPL-3.0-only",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/radicallyopensecurity/keycloak-extensions",
+    "directory": "console-addons/examples/react-shared"
+  },
+  "scripts": {
+    "build": "tsc --noEmit && vite build"
+  },
+  "dependencies": {
+    "@patternfly/react-core": "5.4.14",
+    "@patternfly/react-icons": "5.4.2",
+    "@radicallyopensecurity/keycloak-console-addons": "file:../../../console-addons-js"
+  },
+  "devDependencies": {
+    "@types/react": "18.3.31",
+    "react": "18.3.1",
+    "react-dom": "18.3.1",
+    "typescript": "5.9.3",
+    "vite": "7.3.7"
+  },
+  "engines": {
+    "node": ">=24"
+  }
+}

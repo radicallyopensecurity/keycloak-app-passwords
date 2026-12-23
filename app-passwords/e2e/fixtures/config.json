@@ -1,0 +1,17 @@
+{
+  "version": 1,
+  "enabled": true,
+  "passwords": [
+    {
+      "password": "emailPassword",
+      "created": "emailPasswordCreated",
+      "label": "Mail"
+    },
+    {
+      "password": "smsPassword",
+      "created": "smsPasswordCreated",
+      "label": "SMS",
+      "length": 24
+    }
+  ]
+}

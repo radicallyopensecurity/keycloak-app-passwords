@@ -1,0 +1,31 @@
+services:
+  keycloak:
+    image: quay.io/keycloak/keycloak:26.8.0
+    container_name: keycloak-addon-template
+    command: start-dev --import-realm
+    ports:
+      - '127.0.0.1:${KC_PORT:-8080}:8080'
+      - '127.0.0.1:8787:8787'
+    environment:
+      JAVA_OPTS_APPEND: >-
+        -agentlib:jdwp=transport=dt_socket,server=y,suspend=n,address=*:8787
+      KC_DB: dev-file
+      KC_HTTP_ENABLED: 'true'
+      KC_BOOTSTRAP_ADMIN_USERNAME: 'admin'
+      KC_BOOTSTRAP_ADMIN_PASSWORD: 'admin'
+      KC_LOG_LEVEL: 'info'
+      KC_SPI_THEME_CACHE_THEMES: 'false'
+      KC_SPI_THEME_CACHE_TEMPLATES: 'false'
+      KC_HOSTNAME_STRICT: 'false'
+      KC_HOSTNAME_STRICT_HTTPS: 'false'
+    volumes:
+      - ./target/keycloak-addon-template-DEV.jar:/opt/keycloak/providers/keycloak-addon-template.jar
+      - ${CONSOLE_ADDONS_JAR:-../console-addons/target/keycloak-console-addons-DEV.jar}:/opt/keycloak/providers/keycloak-console-addons.jar
+      - ./js/.dev/keycloak-addon-template-dev:/opt/keycloak/themes/keycloak-addon-template-dev
+      - ./src/main/resources/theme-resources/messages:/opt/keycloak/themes/keycloak-addon-template-dev/account/messages
+      - ./src/main/resources/theme-resources/messages:/opt/keycloak/themes/keycloak-addon-template-dev/admin/messages
+      - keycloak-data:/opt/keycloak/data
+      - ./.internal/keycloak:/opt/keycloak/data/import
+
+volumes:
+  keycloak-data:

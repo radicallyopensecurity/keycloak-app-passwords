@@ -1,0 +1,16 @@
+# ci
+.venv/
+
+# mvn
+target/
+
+# editors
+.idea/
+*.iws
+*.iml
+*.ipr
+.vscode/
+.DS_Store
+
+# loader
+src/main/resources/theme-resources/resources/console-addons/

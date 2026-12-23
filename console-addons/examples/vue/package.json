@@ -1,0 +1,26 @@
+{
+  "name": "example-vue",
+  "private": true,
+  "type": "module",
+  "description": "Pages in vue, mounted into an element the console hands them",
+  "license": "GPL-3.0-only",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/radicallyopensecurity/keycloak-extensions",
+    "directory": "console-addons/examples/vue"
+  },
+  "scripts": {
+    "build": "vite build"
+  },
+  "dependencies": {
+    "@radicallyopensecurity/keycloak-console-addons": "file:../../../console-addons-js",
+    "vue": "3.5.43"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-vue": "6.0.10",
+    "vite": "7.3.7"
+  },
+  "engines": {
+    "node": ">=24"
+  }
+}

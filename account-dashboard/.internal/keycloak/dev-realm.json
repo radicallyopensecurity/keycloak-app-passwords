@@ -1,0 +1,104 @@
+{
+  "realm": "dev",
+  "enabled": true,
+  "accountTheme": "keycloak-account-dashboard-dev",
+  "adminTheme": "keycloak-account-dashboard-dev",
+  "users": [
+    {
+      "username": "dev",
+      "enabled": true,
+      "email": "dev@example.org",
+      "emailVerified": true,
+      "firstName": "Dev",
+      "lastName": "User",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "dev",
+          "temporary": false
+        }
+      ],
+      "realmRoles": ["default-roles-dev"],
+      "clientRoles": {
+        "realm-management": ["realm-admin"],
+        "addon-account-dashboard": ["user-read"]
+      },
+      "groups": ["/mail/user"]
+    }
+  ],
+  "clients": [
+    {
+      "clientId": "console-addons",
+      "name": "Console addons",
+      "publicClient": true,
+      "standardFlowEnabled": true,
+      "directAccessGrantsEnabled": false,
+      "fullScopeAllowed": false,
+      "rootUrl": "${authBaseUrl}",
+      "redirectUris": ["/realms/dev/console-addons/silent-check-sso"],
+      "webOrigins": ["+"],
+      "attributes": {
+        "pkce.code.challenge.method": "S256"
+      }
+    },
+    {
+      "clientId": "console-addons-admin",
+      "name": "Console addons admin",
+      "publicClient": true,
+      "standardFlowEnabled": true,
+      "directAccessGrantsEnabled": false,
+      "rootUrl": "${authBaseUrl}",
+      "redirectUris": ["/realms/dev/console-addons/silent-check-sso"],
+      "webOrigins": ["+"],
+      "attributes": {
+        "pkce.code.challenge.method": "S256"
+      }
+    },
+    {
+      "clientId": "wiki",
+      "name": "Wiki",
+      "baseUrl": "https://wiki.example.com",
+      "publicClient": true,
+      "standardFlowEnabled": false
+    },
+    {
+      "clientId": "addon-account-dashboard",
+      "name": "Account dashboard",
+      "description": "Holds the roles of the account dashboard extension",
+      "publicClient": true,
+      "standardFlowEnabled": false,
+      "implicitFlowEnabled": false,
+      "directAccessGrantsEnabled": false,
+      "serviceAccountsEnabled": false,
+      "fullScopeAllowed": false
+    }
+  ],
+  "groups": [
+    {
+      "name": "mail",
+      "subGroups": [
+        {
+          "name": "user",
+          "clientRoles": {
+            "addon-account-dashboard": ["user-app-mail-read"]
+          }
+        }
+      ]
+    }
+  ],
+  "attributes": {
+    "account-dashboard.config": "{\"version\":1,\"enabled\":true,\"settings\":{\"showIcon\":true,\"showName\":true,\"showDescription\":true,\"collapsibleCategories\":true},\"apps\":[{\"type\":\"client\",\"id\":\"account\",\"clientId\":\"account\"},{\"type\":\"category\",\"name\":\"Communication\",\"apps\":[{\"type\":\"custom\",\"id\":\"mail\",\"name\":\"Mail\",\"url\":\"https://mail.example.com\",\"description\":\"Webmail\",\"restricted\":true}]},{\"type\":\"category\",\"name\":\"Documents\",\"apps\":[{\"type\":\"custom\",\"id\":\"docs\",\"name\":\"Docs\",\"url\":\"https://docs.example.com\"},{\"type\":\"client\",\"id\":\"wiki\",\"clientId\":\"wiki\"}]},{\"type\":\"category\",\"name\":\"Administration\",\"apps\":[{\"type\":\"custom\",\"id\":\"admin\",\"name\":\"Admin\",\"url\":\"https://admin.example.com\"}]}]}"
+  },
+  "roles": {
+    "client": {
+      "addon-account-dashboard": [
+        {
+          "name": "user-read"
+        },
+        {
+          "name": "user-app-mail-read"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,16 @@
+[tool.commitizen]
+name = "cz_filter_changelog"
+filter_path = "console-addons-js"
+version_provider = "commitizen"
+version = "0.0.0"
+tag_format = "console-addons-js-$version"
+ignored_tag_formats = ["release-*", "app-passwords-*", "account-dashboard-*", "ros-theme-*"]
+version_scheme = "semver"
+bump_message = "bump(console-addons-js): $current_version → $new_version"
+update_changelog_on_bump = true
+template = ".internal/cz/changelog.md.j2"
+extras = { repo_url = "https://github.com/radicallyopensecurity/keycloak-extensions" }
+major_version_zero = true
+pre_bump_hooks = [
+  "../.internal/ci/badges-update.sh",
+]

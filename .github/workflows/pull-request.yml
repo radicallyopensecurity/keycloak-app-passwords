@@ -7,153 +7,67 @@ permissions:
   contents: read
 
 concurrency:
-  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number }}
   cancel-in-progress: true
 
 jobs:
-  check-commits:
-    name: Check Commitizen
+  lint:
+    name: Lint Commits
     runs-on: ubuntu-latest
     steps:
       - name: Checkout Repo
-        uses: actions/checkout@v7
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
+          persist-credentials: false
           fetch-depth: 0
 
-      - name: Setup Pyhon
-        uses: actions/setup-python@v7
-        with:
-          python-version: '3.14'
+      - name: Setup Python
+        uses: ./.github/actions/setup-python
 
-      - name: Install Commitizen
-        run: ./.internal/ci/install-cz.sh
+      - name: Lint Commits
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+        run: ./.internal/ci/lint-commits.sh "$BASE"
 
-      - name: Check Commits
-        run: ./.internal/ci/version-check.sh
-
-  build-theme:
-    name: Build Theme
+  plan:
+    name: Plan
     runs-on: ubuntu-latest
-    steps:
-      - name: Checkout Repo
-        uses: actions/checkout@v7
-
-      - name: Cache NPM
-        uses: actions/cache@v6
-        with:
-          path: ~/.npm
-          key: ${{ runner.os }}-node-${{ hashFiles('**/package-lock.json') }}
-          restore-keys: |
-            ${{ runner.os }}-node-
-
-      - name: Setup Node
-        uses: actions/setup-node@v7
-
-      - name: Build Theme
-        run: ./.internal/ci/build-theme.sh
-
-      - name: Rename Jar
-        run: |
-          mv ./theme/dist_keycloak/keycloak-theme-for-kc-all-other-versions.jar ./keycloak-app-passwords-theme.jar
-
-      - name: Upload Jar
-        id: upload
-        uses: actions/upload-artifact@v7
-        with:
-          name: theme
-          path: ./keycloak-app-passwords-theme.jar
-
-  build-extension:
-    name: Build Extension
-    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pull-requests: write
     outputs:
-      extension-artifact-name: ${{ steps.upload.outputs.artifact-name }}
+      components: ${{ steps.affected.outputs.components }}
+      e2e: ${{ steps.affected.outputs.e2e }}
     steps:
       - name: Checkout Repo
-        uses: actions/checkout@v7
-
-      - name: Cache Maven
-        uses: actions/cache@v6
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          path: ~/.m2/repository
-          key: ${{ runner.os }}-maven-${{ hashFiles('**/pom.xml') }}
-          restore-keys: |
-            ${{ runner.os }}-maven-
+          persist-credentials: false
+          fetch-depth: 0
 
-      - name: Setup Java
-        uses: actions/setup-java@v6
-        with:
-          distribution: 'temurin'
-          java-version: '21'
+      - name: Setup Python
+        uses: ./.github/actions/setup-python
 
-      - name: Build & Test Extension
+      - name: Find Affected Components
+        id: affected
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+        run: ./.internal/ci/affected-components.sh "$BASE" >> "$GITHUB_OUTPUT"
+
+      - name: Comment
+        if: ${{ github.event.pull_request.head.repo.full_name == github.repository }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BASE: ${{ github.event.pull_request.base.sha }}
+          PR: ${{ github.event.pull_request.number }}
         run: |
-          ./.internal/ci/build-extension.sh
-          ./.internal/ci/test-integration-extension.sh
+          ./.internal/ci/pr-summary.sh "$BASE" > "$RUNNER_TEMP/summary.md"
+          ./.internal/ci/pr-comment.sh "$PR" "$RUNNER_TEMP/summary.md"
 
-      - name: Rename Jar
-        run: |
-          mv ./extension/target/keycloak-app-passwords-DEV.jar ./keycloak-app-passwords-extension.jar
-
-      - name: Upload Jar
-        id: upload
-        uses: actions/upload-artifact@v7
-        with:
-          name: extension
-          path: ./keycloak-app-passwords-extension.jar
-
-  test-e2e:
-    name: Test E2E
-    runs-on: ubuntu-latest
-    needs: [build-theme, build-extension]
-    env:
-      THEME_PATH: ./keycloak-app-passwords-theme.jar
-      EXTENSION_PATH: ./keycloak-app-passwords-extension.jar
-      CONFIG_PATH: ./keycloak-app-passwords.config.json
-    steps:
-      - name: Checkout Repo
-        uses: actions/checkout@v7
-
-      - name: Cache NPM
-        uses: actions/cache@v6
-        with:
-          path: ~/.npm
-          key: ${{ runner.os }}-node-${{ hashFiles('**/package-lock.json') }}
-          restore-keys: |
-            ${{ runner.os }}-node-
-
-      - name: Setup Node
-        uses: actions/setup-node@v7
-
-      - name: Download Theme Jar
-        uses: actions/download-artifact@v8
-        with:
-          name: theme
-          path: ./extension
-
-      - name: Download Extension Jar
-        uses: actions/download-artifact@v8
-        with:
-          name: extension
-          path: ./extension
-
-      - name: Setup OpenLDAP
-        run: ./.internal/ci/init-openldap.sh
-
-      - name: Import Data
-        run: ./.internal/ci/import-data.sh
-
-      - name: Run Extension
-        run: ./.internal/ci/run.sh
-
-      - name: Install E2E
-        run: ./.internal/ci/e2e-install.sh
-
-      - name: Wait for Keycloak
-        run: ./.internal/ci/e2e-wait-for-keycloak.sh
-
-      - name: Reset Keycloak
-        run: ./.internal/ci/keycloak-reset.sh
-
-      - name: Test E2E
-        run: ./.internal/ci/e2e.sh
+  checks:
+    name: Checks
+    needs: [plan]
+    uses: ./.github/workflows/checks.yml
+    with:
+      components: ${{ needs.plan.outputs.components }}
+      e2e: ${{ needs.plan.outputs.e2e }}

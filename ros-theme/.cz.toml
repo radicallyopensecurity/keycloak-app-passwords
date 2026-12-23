@@ -1,0 +1,16 @@
+[tool.commitizen]
+name = "cz_filter_changelog"
+filter_path = "ros-theme"
+version_provider = "commitizen"
+version = "2.0.0"
+tag_format = "ros-theme-$version"
+ignored_tag_formats = ["release-*", "console-addons-js-*", "console-addons-*", "app-passwords-*", "account-dashboard-*"]
+version_scheme = "semver"
+bump_message = "bump(ros-theme): $current_version → $new_version"
+update_changelog_on_bump = true
+template = ".internal/cz/changelog.md.j2"
+extras = { repo_url = "https://github.com/radicallyopensecurity/keycloak-extensions" }
+major_version_zero = false
+pre_bump_hooks = [
+  "../.internal/ci/badges-update.sh",
+]
