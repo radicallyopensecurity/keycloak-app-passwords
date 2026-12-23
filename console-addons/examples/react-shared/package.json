@@ -13,14 +13,14 @@
     "build": "tsc --noEmit && vite build"
   },
   "dependencies": {
-    "@patternfly/react-core": "6.7.0",
-    "@patternfly/react-icons": "6.7.0",
+    "@patternfly/react-core": "5.4.14",
+    "@patternfly/react-icons": "5.4.2",
     "@radicallyopensecurity/keycloak-console-addons": "file:../../../console-addons-js"
   },
   "devDependencies": {
-    "@types/react": "19.3.4",
-    "react": "19.3.1",
-    "react-dom": "19.3.1",
+    "@types/react": "18.3.33",
+    "react": "18.3.1",
+    "react-dom": "18.3.1",
     "typescript": "7.1.2",
     "vite": "7.3.7"
   },

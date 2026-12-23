@@ -29,9 +29,10 @@
   "separateMajorMinor": false,
   "packageRules": [
     {
-      "description": "Keep the Node.js build runtime on Keycloak's Node 24 line. Review when upgrading Keycloak.",
+      "description": "Keep Node.js and its types on Keycloak's Node 24 line. Review when upgrading Keycloak.",
       "matchPackageNames": [
         "node",
+        "@types/node",
         "actions/node-versions",
         "docker.io/library/node"
       ],
@@ -46,6 +47,27 @@
         "java-jdk"
       ],
       "allowedVersions": "/^21(?:[.+-]|$)/"
+    },
+    {
+      "description": "Match the PatternFly major used by the Keycloak consoles.",
+      "matchPackageNames": [
+        "@patternfly/react-core",
+        "@patternfly/react-icons"
+      ],
+      "allowedVersions": "5.x"
+    },
+    {
+      "description": "Use the console's React 18 runtime and types except in the standalone React example.",
+      "matchFileNames": [
+        "!console-addons/examples/react-bundled/**"
+      ],
+      "matchPackageNames": [
+        "react",
+        "react-dom",
+        "@types/react",
+        "@types/react-dom"
+      ],
+      "allowedVersions": "18.x"
     },
     {
       "matchManagers": [
