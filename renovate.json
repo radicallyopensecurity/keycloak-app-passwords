@@ -89,6 +89,20 @@
       "semanticCommitScope": "dev-deps"
     },
     {
+      "matchManagers": [
+        "npm"
+      ],
+      "matchPackageNames": [
+        "vite"
+      ],
+      "matchDepTypes": [
+        "peerDependencies"
+      ],
+      "groupName": "development dependencies",
+      "semanticCommitType": "chore",
+      "semanticCommitScope": "dev-deps"
+    },
+    {
       "matchPackageNames": [
         "/^org\\.keycloak:/",
         "org.keycloak.testframework:keycloak-test-framework-bom",
