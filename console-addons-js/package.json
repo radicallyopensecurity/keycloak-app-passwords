@@ -40,7 +40,7 @@
     "format": "prettier . --write"
   },
   "peerDependencies": {
-    "@patternfly/react-core": "^5.4.14",
+    "@patternfly/react-core": "^5.4.14 || ^6.0.0",
     "@patternfly/react-icons": "^5.4.2",
     "react": "^18.3.1 || ^19.0.0",
     "vite": "^7.0.0"
