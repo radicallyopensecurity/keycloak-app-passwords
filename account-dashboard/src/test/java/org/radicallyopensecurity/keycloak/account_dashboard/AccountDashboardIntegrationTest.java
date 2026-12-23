@@ -8,6 +8,7 @@ import jakarta.ws.rs.core.Response;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
 import org.junit.jupiter.api.Test;
 import org.keycloak.admin.client.Keycloak;
 import org.keycloak.http.simple.SimpleHttp;
@@ -15,6 +16,7 @@ import org.keycloak.http.simple.SimpleHttpResponse;
 import org.keycloak.representations.idm.ClientRepresentation;
 import org.keycloak.representations.idm.GroupRepresentation;
 import org.keycloak.representations.idm.RoleRepresentation;
+import org.keycloak.representations.idm.ScopeMappingRepresentation;
 import org.keycloak.testframework.annotations.InjectAdminClient;
 import org.keycloak.testframework.annotations.InjectRealm;
 import org.keycloak.testframework.annotations.InjectSimpleHttp;
@@ -84,10 +86,19 @@ class AccountDashboardIntegrationTest {
 
         @Override
         public RealmBuilder configure(RealmBuilder realm) {
+            var scope = new ScopeMappingRepresentation();
+            scope.setClient(CLIENT_ID);
+            scope.role("manage-realm");
+            realm.build().setClientScopeMappings(Map.of("realm-management", List.of(scope)));
+
             return realm
                 .name("account-dashboard-test")
                 .clients(
-                    ClientBuilder.create(CLIENT_ID).publicClient(true).directAccessGrantsEnabled(true).build(),
+                    ClientBuilder.create(CLIENT_ID)
+                        .publicClient(true)
+                        .fullScopeEnabled(false)
+                        .directAccessGrantsEnabled(true)
+                        .build(),
                     ClientBuilder.create("board").publicClient(true).baseUrl("https://board.example.com").build()
                 )
                 .clientRoles("board", "boss")

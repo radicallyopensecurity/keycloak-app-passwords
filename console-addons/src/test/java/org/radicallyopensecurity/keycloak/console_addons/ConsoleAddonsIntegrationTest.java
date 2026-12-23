@@ -13,6 +13,7 @@ import org.keycloak.http.simple.SimpleHttp;
 import org.keycloak.http.simple.SimpleHttpRequest;
 import org.keycloak.http.simple.SimpleHttpResponse;
 import org.keycloak.representations.idm.ClientRepresentation;
+import org.keycloak.representations.idm.ScopeMappingRepresentation;
 import org.keycloak.testframework.annotations.InjectRealm;
 import org.keycloak.testframework.annotations.InjectSimpleHttp;
 import org.keycloak.testframework.annotations.KeycloakIntegrationTest;
@@ -54,9 +55,17 @@ class ConsoleAddonsIntegrationTest {
 
         @Override
         public RealmBuilder configure(RealmBuilder realm) {
+            var scope = new ScopeMappingRepresentation();
+            scope.setClient("console-addons");
+            scope.role("manage-realm");
+            realm.build().setClientScopeMappings(Map.of("realm-management", List.of(scope)));
+
             return realm
                 .clients(
-                    ClientBuilder.create("console-addons").publicClient().directAccessGrantsEnabled(),
+                    ClientBuilder.create("console-addons")
+                        .publicClient()
+                        .fullScopeEnabled(false)
+                        .directAccessGrantsEnabled(),
                     ClientBuilder.create("addon-test").publicClient()
                 )
                 .clientRoles("addon-test", "user-staff", "admin-read", "admin-write")

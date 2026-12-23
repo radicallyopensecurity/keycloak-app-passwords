@@ -145,7 +145,11 @@
                 <artifactId>maven-failsafe-plugin</artifactId>
                 <version>3.5.6</version>
                 <configuration>
-                    <argLine>${testframework.jvm.args}</argLine>
+                    <!-- Embedded Keycloak uses H2 and omits the driver required by the Oracle shutdown hook. -->
+                    <argLine>
+                        ${testframework.jvm.args}
+                        -Dquarkus.arc.exclude-types=io.quarkus.jdbc.oracle.runtime.RollbackOnConnectionClosePoolInterceptor
+                    </argLine>
                     <includes>
                         <include>**/*IntegrationTest.java</include>
                     </includes>

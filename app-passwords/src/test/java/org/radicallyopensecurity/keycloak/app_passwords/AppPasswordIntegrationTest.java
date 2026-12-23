@@ -18,6 +18,7 @@ import org.keycloak.representations.idm.AdminEventRepresentation;
 import org.keycloak.representations.idm.ClientRepresentation;
 import org.keycloak.representations.idm.GroupRepresentation;
 import org.keycloak.representations.idm.RoleRepresentation;
+import org.keycloak.representations.idm.ScopeMappingRepresentation;
 import org.keycloak.representations.idm.UserRepresentation;
 import org.keycloak.representations.userprofile.config.UPAttribute;
 import org.keycloak.representations.userprofile.config.UPAttributePermissions;
@@ -92,6 +93,11 @@ class AppPasswordIntegrationTest {
 
         @Override
         public RealmBuilder configure(RealmBuilder realm) {
+            var scope = new ScopeMappingRepresentation();
+            scope.setClient(CLIENT_ID);
+            scope.role("manage-realm");
+            realm.build().setClientScopeMappings(Map.of("realm-management", List.of(scope)));
+
             return realm
                 .name("app-password-test")
                 .eventsEnabled(true)
@@ -138,7 +144,13 @@ class AppPasswordIntegrationTest {
                         .requiredActions()
                         .build()
                 )
-                .clients(ClientBuilder.create(CLIENT_ID).publicClient(true).directAccessGrantsEnabled(true).build());
+                .clients(
+                    ClientBuilder.create(CLIENT_ID)
+                        .publicClient(true)
+                        .fullScopeEnabled(false)
+                        .directAccessGrantsEnabled(true)
+                        .build()
+                );
         }
     }
 
