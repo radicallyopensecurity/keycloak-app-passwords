@@ -1,0 +1,48 @@
+/* Shared login and welcome colors; keep the upstream layout and behavior. */
+:root,
+.pf-v5-theme-dark {
+  --pf-v5-global--primary-color--100: var(--ros-color-primary);
+  --pf-v5-global--primary-color--200: var(--ros-color-primary-hover);
+  --pf-v5-global--primary-color--dark-100: var(--ros-color-primary);
+  --pf-v5-global--primary-color--light-100: var(--ros-color-primary);
+  --pf-v5-global--active-color--100: var(--ros-color-primary);
+  --pf-v5-global--active-color--200: var(--ros-color-primary-hover);
+  --pf-v5-global--active-color--300: var(--ros-color-primary);
+  --pf-v5-global--active-color--400: var(--ros-color-primary-hover);
+  --pf-v5-global--link--Color: var(--ros-color-link);
+  --pf-v5-global--link--Color--hover: var(--ros-color-link-hover);
+  --pf-v5-global--Color--100: var(--ros-color-text);
+  --pf-v5-global--Color--200: var(--ros-color-text-subtle);
+  --pf-v5-global--BackgroundColor--100: var(--ros-background-card);
+}
+
+.pf-v5-c-background-image {
+  background-image: none !important;
+  background-color: var(--ros-background-page);
+}
+
+.pf-v5-c-login__main {
+  background-color: var(--ros-background-card);
+  color: var(--ros-color-text);
+}
+
+:root .pf-v5-c-button.pf-m-primary {
+  --pf-v5-c-button--m-primary--BackgroundColor: var(--ros-color-primary);
+  --pf-v5-c-button--m-primary--hover--BackgroundColor: var(
+    --ros-color-primary-hover
+  );
+  --pf-v5-c-button--m-primary--focus--BackgroundColor: var(
+    --ros-color-primary-hover
+  );
+  --pf-v5-c-button--m-primary--active--BackgroundColor: var(
+    --ros-color-primary-hover
+  );
+  --pf-v5-c-button--m-primary--Color: var(--ros-color-on-primary);
+  --pf-v5-c-button--m-primary--hover--Color: var(--ros-color-on-primary);
+  --pf-v5-c-button--m-primary--focus--Color: var(--ros-color-on-primary);
+  --pf-v5-c-button--m-primary--active--Color: var(--ros-color-on-primary);
+}
+
+:root:not(.pf-v5-theme-dark) .kc-brand {
+  content: url('../logo-on-light.svg');
+}

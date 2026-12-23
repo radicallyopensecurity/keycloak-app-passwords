@@ -1,0 +1,35 @@
+{
+  "name": "keycloak-app-passwords",
+  "version": "5.0.0",
+  "description": "The account and admin console pages of keycloak-app-passwords",
+  "private": true,
+  "type": "module",
+  "license": "GPL-3.0-only",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/radicallyopensecurity/keycloak-extensions",
+    "directory": "app-passwords"
+  },
+  "scripts": {
+    "build": "tsc && vite build",
+    "format": "prettier . --write"
+  },
+  "dependencies": {
+    "@patternfly/react-core": "5.4.14",
+    "@patternfly/react-icons": "5.4.2",
+    "@radicallyopensecurity/keycloak-console-addons": "file:../../console-addons-js",
+    "react": "18.3.1",
+    "react-dom": "18.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "22.20.5",
+    "@types/react": "18.3.31",
+    "@types/react-dom": "18.3.7",
+    "prettier": "3.9.10",
+    "typescript": "5.9.3",
+    "vite": "7.3.7"
+  },
+  "engines": {
+    "node": ">=24"
+  }
+}

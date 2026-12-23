@@ -1,0 +1,96 @@
+{
+  "realm": "dev",
+  "enabled": true,
+  "accountTheme": "example-css-only-dev",
+  "users": [
+    {
+      "username": "dev",
+      "enabled": true,
+      "email": "dev@example.org",
+      "emailVerified": true,
+      "firstName": "Dev",
+      "lastName": "User",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "dev",
+          "temporary": false
+        }
+      ],
+      "clientRoles": {
+        "realm-management": [
+          "realm-admin"
+        ],
+        "addon-examples": [
+          "user-react-bundled"
+        ]
+      },
+      "realmRoles": [
+        "default-roles-dev"
+      ]
+    }
+  ],
+  "clients": [
+    {
+      "clientId": "console-addons",
+      "name": "Console addons",
+      "publicClient": true,
+      "standardFlowEnabled": true,
+      "directAccessGrantsEnabled": false,
+      "fullScopeAllowed": false,
+      "rootUrl": "${authBaseUrl}",
+      "redirectUris": [
+        "/realms/dev/console-addons/silent-check-sso"
+      ],
+      "webOrigins": [
+        "+"
+      ],
+      "attributes": {
+        "pkce.code.challenge.method": "S256"
+      }
+    },
+    {
+      "clientId": "console-addons-admin",
+      "name": "Console addons admin",
+      "publicClient": true,
+      "standardFlowEnabled": true,
+      "directAccessGrantsEnabled": false,
+      "rootUrl": "${authBaseUrl}",
+      "redirectUris": [
+        "/realms/dev/console-addons/silent-check-sso"
+      ],
+      "webOrigins": [
+        "+"
+      ],
+      "attributes": {
+        "pkce.code.challenge.method": "S256"
+      }
+    },
+    {
+      "clientId": "addon-examples",
+      "name": "Examples",
+      "publicClient": true,
+      "standardFlowEnabled": false,
+      "implicitFlowEnabled": false,
+      "directAccessGrantsEnabled": false,
+      "serviceAccountsEnabled": false,
+      "fullScopeAllowed": false
+    }
+  ],
+  "adminTheme": "example-css-only-dev",
+  "roles": {
+    "client": {
+      "addon-examples": [
+        {
+          "name": "admin-react-shared"
+        },
+        {
+          "name": "admin-react-bundled"
+        },
+        {
+          "name": "user-react-bundled"
+        }
+      ]
+    }
+  }
+}

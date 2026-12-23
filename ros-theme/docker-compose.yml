@@ -1,0 +1,26 @@
+services:
+  keycloak:
+    image: quay.io/keycloak/keycloak:26.8.0
+    container_name: keycloak-ros-theme
+    command: start-dev --import-realm
+    ports:
+      - '127.0.0.1:${KC_PORT:-8080}:8080'
+    environment:
+      KC_DB: dev-file
+      KC_HTTP_ENABLED: 'true'
+      KC_BOOTSTRAP_ADMIN_USERNAME: 'admin'
+      KC_BOOTSTRAP_ADMIN_PASSWORD: 'admin'
+      KC_SPI_THEME_WELCOME_THEME: 'keycloak-ros-theme'
+      KC_SPI_THEME_CACHE_THEMES: 'false'
+      KC_SPI_THEME_CACHE_TEMPLATES: 'false'
+      KC_SPI_THEME_STATIC_MAX_AGE: '-1'
+      KC_HOSTNAME_STRICT: 'false'
+      KC_HOSTNAME_STRICT_HTTPS: 'false'
+    volumes:
+      - ${CONSOLE_ADDONS_JAR:-../console-addons/target/keycloak-console-addons-DEV.jar}:/opt/keycloak/providers/keycloak-console-addons.jar
+      - ./dist/keycloak-ros-theme:/opt/keycloak/themes/keycloak-ros-theme
+      - keycloak-data:/opt/keycloak/data
+      - ./.internal/keycloak:/opt/keycloak/data/import
+
+volumes:
+  keycloak-data:

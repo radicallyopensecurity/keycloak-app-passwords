@@ -1,0 +1,37 @@
+services:
+  keycloak:
+    image: quay.io/keycloak/keycloak:26.8.0
+    container_name: keycloak-console-addons
+    command: start-dev --import-realm
+    ports:
+      - '127.0.0.1:${KC_PORT:-8080}:8080'
+      - '127.0.0.1:8787:8787'
+    environment:
+      JAVA_OPTS_APPEND: >-
+        -agentlib:jdwp=transport=dt_socket,server=y,suspend=n,address=*:8787
+      KC_DB: dev-file
+      KC_HTTP_ENABLED: 'true'
+      KC_BOOTSTRAP_ADMIN_USERNAME: 'admin'
+      KC_BOOTSTRAP_ADMIN_PASSWORD: 'admin'
+      KC_LOG_LEVEL: 'info'
+      KC_SPI_THEME_STATIC_MAX_AGE: '-1'
+      KC_SPI_THEME_CACHE_THEMES: 'false'
+      KC_SPI_THEME_CACHE_TEMPLATES: 'false'
+      KC_HOSTNAME_STRICT: 'false'
+      KC_HOSTNAME_STRICT_HTTPS: 'false'
+    volumes:
+      - ${EXTENSION_PATH:-./target/keycloak-console-addons-DEV.jar}:/opt/keycloak/providers/keycloak-console-addons.jar
+      - ./js/.dev/keycloak-console-addons-dev:/opt/keycloak/themes/keycloak-console-addons-dev
+      - ./js/.dev/out:/opt/keycloak/themes/keycloak-console-addons-dev/account/resources/console-addons
+      - ./js/.dev/out:/opt/keycloak/themes/keycloak-console-addons-dev/admin/resources/console-addons
+      - ./examples/target/example-react-shared.jar:/opt/keycloak/providers/example-react-shared.jar
+      - ./examples/target/example-react-bundled.jar:/opt/keycloak/providers/example-react-bundled.jar
+      - ./examples/target/example-vue.jar:/opt/keycloak/providers/example-vue.jar
+      - ./js/.dev/example-css-only-dev:/opt/keycloak/themes/example-css-only-dev
+      - ./examples/css-only/theme/example-css-only/account/resources/css:/opt/keycloak/themes/example-css-only-dev/account/resources/css
+      - ./examples/css-only/theme/example-css-only/admin/resources/css:/opt/keycloak/themes/example-css-only-dev/admin/resources/css
+      - keycloak-data:/opt/keycloak/data
+      - ./.internal/keycloak:/opt/keycloak/data/import
+
+volumes:
+  keycloak-data:

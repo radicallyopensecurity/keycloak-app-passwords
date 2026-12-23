@@ -1,0 +1,72 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "dependencyDashboard": true,
+  "labels": [
+    "renovate"
+  ],
+  "prHourlyLimit": 0,
+  "prConcurrentLimit": 0,
+  "minimumReleaseAge": "3 days",
+  "osvVulnerabilityAlerts": true,
+  "vulnerabilityAlerts": {
+    "minimumReleaseAge": null,
+    "labels": [
+      "renovate",
+      "security"
+    ]
+  },
+  "semanticCommits": "enabled",
+  "pip_requirements": {
+    "enabled": false
+  },
+  "pip-compile": {
+    "managerFilePatterns": [
+      "/^\\.github/requirements\\.txt$/"
+    ]
+  },
+  "packageRules": [
+    {
+      "matchDepTypes": [
+        "dependencies",
+        "compile",
+        "provided",
+        "runtime",
+        "import",
+        "parent"
+      ],
+      "groupName": "production dependencies",
+      "semanticCommitType": "fix",
+      "semanticCommitScope": "prod-deps"
+    },
+    {
+      "matchDepTypes": [
+        "devDependencies",
+        "test",
+        "build"
+      ],
+      "groupName": "development dependencies",
+      "semanticCommitType": "chore",
+      "semanticCommitScope": "dev-deps"
+    },
+    {
+      "matchFileNames": [
+        "**/examples/**",
+        "**/e2e/**"
+      ],
+      "groupName": "development dependencies",
+      "semanticCommitType": "chore",
+      "semanticCommitScope": "dev-deps"
+    },
+    {
+      "matchPackageNames": [
+        "/^org\\.keycloak:/",
+        "quay.io/keycloak/keycloak",
+        "@keycloak/*",
+        "keycloak-js"
+      ],
+      "groupName": "keycloak",
+      "semanticCommitType": "fix",
+      "semanticCommitScope": "prod-deps"
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "$schema": "https://unpkg.com/@radicallyopensecurity/keycloak-console-addons/schema.json",
+  "pages": [
+    {
+      "console": "account",
+      "id": "react-bundled",
+      "label": "exampleReactBundledTitle",
+      "module": "example-react-bundled/account/react-bundled.js",
+      "order": 20,
+      "roles": ["addon-examples/user-react-bundled"]
+    },
+    {
+      "console": "admin",
+      "id": "react-bundled",
+      "label": "exampleReactBundledTitle",
+      "group": "examplesGroup",
+      "module": "example-react-bundled/admin/react-bundled.js",
+      "order": 20,
+      "roles": ["addon-examples/admin-*"]
+    }
+  ]
+}

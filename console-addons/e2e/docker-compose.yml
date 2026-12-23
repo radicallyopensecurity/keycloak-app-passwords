@@ -1,0 +1,19 @@
+services:
+  keycloak:
+    image: quay.io/keycloak/keycloak:${KEYCLOAK_VERSION:?set KEYCLOAK_VERSION, as .internal/ci/e2e.sh does}
+    container_name: keycloak-console-addons-e2e
+    command: start-dev --import-realm
+    ports:
+      - '127.0.0.1:${KC_PORT:-8080}:8080'
+    environment:
+      KC_HTTP_ENABLED: 'true'
+      KC_BOOTSTRAP_ADMIN_USERNAME: 'admin'
+      KC_BOOTSTRAP_ADMIN_PASSWORD: 'admin'
+      KC_HOSTNAME_STRICT: 'false'
+    volumes:
+      - ${EXTENSION_PATH:-../target/keycloak-console-addons-DEV.jar}:/opt/keycloak/providers/keycloak-console-addons.jar
+      - ../examples/target/example-react-shared.jar:/opt/keycloak/providers/example-react-shared.jar
+      - ../examples/target/example-react-bundled.jar:/opt/keycloak/providers/example-react-bundled.jar
+      - ../examples/target/example-vue.jar:/opt/keycloak/providers/example-vue.jar
+      - ../examples/target/example-css-only.jar:/opt/keycloak/providers/example-css-only.jar
+      - ./realms:/opt/keycloak/data/import

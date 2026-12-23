@@ -1,0 +1,27 @@
+{
+  "realm": "e2e-missing-client",
+  "enabled": true,
+  "accountTheme": "keycloak-console-addons",
+  "users": [
+    {
+      "username": "e2e",
+      "enabled": true,
+      "email": "e2e@example.org",
+      "emailVerified": true,
+      "firstName": "E2E",
+      "lastName": "User",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "e2e",
+          "temporary": false
+        }
+      ],
+      "clientRoles": {
+        "realm-management": ["realm-admin"]
+      },
+      "realmRoles": ["default-roles-e2e-missing-client"]
+    }
+  ],
+  "adminTheme": "keycloak-console-addons"
+}

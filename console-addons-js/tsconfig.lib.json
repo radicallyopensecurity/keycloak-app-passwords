@@ -1,0 +1,19 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "noEmit": false,
+    "declaration": true,
+    "rootDir": "src",
+    "outDir": "dist"
+  },
+  "include": [
+    "src/index.ts",
+    "src/types.ts",
+    "src/components",
+    "src/hooks",
+    "src/i18n",
+    "src/utils",
+    "src/vite-plugin",
+    "src/bin"
+  ]
+}

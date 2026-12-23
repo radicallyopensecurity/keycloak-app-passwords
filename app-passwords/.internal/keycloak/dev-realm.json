@@ -1,0 +1,241 @@
+{
+  "realm": "dev",
+  "enabled": true,
+  "accountTheme": "keycloak-app-passwords-dev",
+  "adminTheme": "keycloak-app-passwords-dev",
+  "users": [
+    {
+      "username": "dev",
+      "enabled": true,
+      "email": "dev@example.org",
+      "emailVerified": true,
+      "firstName": "Dev",
+      "lastName": "User",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "dev",
+          "temporary": false
+        }
+      ],
+      "realmRoles": ["default-roles-dev"],
+      "clientRoles": {
+        "realm-management": ["realm-admin"]
+      },
+      "groups": ["/staff"]
+    }
+  ],
+  "clients": [
+    {
+      "clientId": "console-addons",
+      "name": "Console addons",
+      "publicClient": true,
+      "standardFlowEnabled": true,
+      "directAccessGrantsEnabled": false,
+      "fullScopeAllowed": false,
+      "rootUrl": "${authBaseUrl}",
+      "redirectUris": ["/realms/dev/console-addons/silent-check-sso"],
+      "webOrigins": ["+"],
+      "attributes": {
+        "pkce.code.challenge.method": "S256"
+      }
+    },
+    {
+      "clientId": "console-addons-admin",
+      "name": "Console addons admin",
+      "publicClient": true,
+      "standardFlowEnabled": true,
+      "directAccessGrantsEnabled": false,
+      "rootUrl": "${authBaseUrl}",
+      "redirectUris": ["/realms/dev/console-addons/silent-check-sso"],
+      "webOrigins": ["+"],
+      "attributes": {
+        "pkce.code.challenge.method": "S256"
+      }
+    },
+    {
+      "clientId": "addon-app-passwords",
+      "name": "App passwords",
+      "description": "Holds the roles of the app passwords extension",
+      "publicClient": true,
+      "standardFlowEnabled": false,
+      "implicitFlowEnabled": false,
+      "directAccessGrantsEnabled": false,
+      "serviceAccountsEnabled": false,
+      "fullScopeAllowed": false
+    }
+  ],
+  "groups": [
+    {
+      "name": "staff",
+      "path": "/staff",
+      "clientRoles": {
+        "addon-app-passwords": [
+          "custom-email-password",
+          "custom-sms-password"
+        ]
+      }
+    }
+  ],
+  "attributes": {
+    "app-passwords.config": "{\"version\":1,\"enabled\":true,\"passwords\":[{\"password\":\"emailPassword\",\"created\":\"emailPasswordCreated\",\"label\":\"Email\"},{\"password\":\"smsPassword\",\"created\":\"smsPasswordCreated\",\"label\":\"SMS\"}]}"
+  },
+  "components": {
+    "org.keycloak.storage.UserStorageProvider": [
+      {
+        "name": "ldap",
+        "providerId": "ldap",
+        "config": {
+          "pagination": ["true"],
+          "fullSyncPeriod": ["-1"],
+          "connectionTrace": ["false"],
+          "startTls": ["false"],
+          "usersDn": ["ou=users,dc=example,dc=org"],
+          "connectionPooling": ["true"],
+          "cachePolicy": ["DEFAULT"],
+          "useKerberosForPasswordAuthentication": ["false"],
+          "importEnabled": ["true"],
+          "enabled": ["true"],
+          "bindDn": ["cn=admin,dc=example,dc=org"],
+          "usernameLDAPAttribute": ["uid"],
+          "bindCredential": ["admin"],
+          "changedSyncPeriod": ["-1"],
+          "vendor": ["other"],
+          "uuidLDAPAttribute": ["entryUUID"],
+          "allowKerberosAuthentication": ["false"],
+          "connectionUrl": ["ldap://openldap:1389"],
+          "syncRegistrations": ["true"],
+          "authType": ["simple"],
+          "krbPrincipalAttribute": ["krb5PrincipalName"],
+          "searchScope": ["1"],
+          "useTruststoreSpi": ["always"],
+          "usePasswordModifyExtendedOp": ["false"],
+          "trustEmail": ["false"],
+          "userObjectClasses": [
+            "inetOrgPerson, organizationalPerson, appPasswordUser"
+          ],
+          "removeInvalidUsersEnabled": ["true"],
+          "rdnLDAPAttribute": ["uid"],
+          "editMode": ["WRITABLE"],
+          "validatePasswordPolicy": ["false"]
+        },
+        "subComponents": {
+          "org.keycloak.storage.ldap.mappers.LDAPStorageMapper": [
+            {
+              "name": "first name",
+              "providerId": "user-attribute-ldap-mapper",
+              "config": {
+                "ldap.attribute": ["cn"],
+                "is.mandatory.in.ldap": ["true"],
+                "always.read.value.from.ldap": ["true"],
+                "read.only": ["false"],
+                "user.model.attribute": ["firstName"]
+              }
+            },
+            {
+              "name": "email",
+              "providerId": "user-attribute-ldap-mapper",
+              "config": {
+                "ldap.attribute": ["mail"],
+                "is.mandatory.in.ldap": ["false"],
+                "always.read.value.from.ldap": ["false"],
+                "read.only": ["false"],
+                "user.model.attribute": ["email"]
+              }
+            },
+            {
+              "name": "emailPasswordMapper",
+              "providerId": "user-attribute-ldap-mapper",
+              "config": {
+                "ldap.attribute": ["emailPassword"],
+                "is.mandatory.in.ldap": ["false"],
+                "attribute.force.default": ["false"],
+                "is.binary.attribute": ["false"],
+                "read.only": ["false"],
+                "always.read.value.from.ldap": ["false"],
+                "user.model.attribute": ["emailPassword"]
+              }
+            },
+            {
+              "name": "Kerberos principal attribute mapper",
+              "providerId": "kerberos-principal-attribute-mapper",
+              "config": {}
+            },
+            {
+              "name": "creation date",
+              "providerId": "user-attribute-ldap-mapper",
+              "config": {
+                "ldap.attribute": ["createTimestamp"],
+                "is.mandatory.in.ldap": ["false"],
+                "read.only": ["true"],
+                "always.read.value.from.ldap": ["true"],
+                "user.model.attribute": ["createTimestamp"]
+              }
+            },
+            {
+              "name": "last name",
+              "providerId": "user-attribute-ldap-mapper",
+              "config": {
+                "ldap.attribute": ["sn"],
+                "is.mandatory.in.ldap": ["true"],
+                "always.read.value.from.ldap": ["true"],
+                "read.only": ["false"],
+                "user.model.attribute": ["lastName"]
+              }
+            },
+            {
+              "name": "modify date",
+              "providerId": "user-attribute-ldap-mapper",
+              "config": {
+                "ldap.attribute": ["modifyTimestamp"],
+                "is.mandatory.in.ldap": ["false"],
+                "always.read.value.from.ldap": ["true"],
+                "read.only": ["true"],
+                "user.model.attribute": ["modifyTimestamp"]
+              }
+            },
+            {
+              "name": "username",
+              "providerId": "user-attribute-ldap-mapper",
+              "config": {
+                "ldap.attribute": ["uid"],
+                "is.mandatory.in.ldap": ["true"],
+                "always.read.value.from.ldap": ["false"],
+                "read.only": ["false"],
+                "user.model.attribute": ["username"]
+              }
+            }
+          ]
+        }
+      }
+    ],
+    "org.keycloak.userprofile.UserProfileProvider": [
+      {
+        "providerId": "declarative-user-profile",
+        "config": {
+          "kc.user.profile.config": [
+            "{\"attributes\":[{\"name\":\"username\",\"displayName\":\"${username}\",\"validations\":{\"length\":{\"min\":3,\"max\":255},\"username-prohibited-characters\":{},\"up-username-not-idn-homograph\":{}},\"permissions\":{\"view\":[\"admin\",\"user\"],\"edit\":[\"admin\",\"user\"]},\"multivalued\":false},{\"name\":\"email\",\"displayName\":\"${email}\",\"validations\":{\"email\":{},\"length\":{\"max\":255}},\"required\":{\"roles\":[\"user\"]},\"permissions\":{\"view\":[\"admin\",\"user\"],\"edit\":[\"admin\",\"user\"]},\"multivalued\":false},{\"name\":\"firstName\",\"displayName\":\"${firstName}\",\"validations\":{\"length\":{\"max\":255},\"person-name-prohibited-characters\":{}},\"required\":{\"roles\":[\"user\"]},\"permissions\":{\"view\":[\"admin\",\"user\"],\"edit\":[\"admin\",\"user\"]},\"multivalued\":false},{\"name\":\"lastName\",\"displayName\":\"${lastName}\",\"validations\":{\"length\":{\"max\":255},\"person-name-prohibited-characters\":{}},\"required\":{\"roles\":[\"user\"]},\"permissions\":{\"view\":[\"admin\",\"user\"],\"edit\":[\"admin\",\"user\"]},\"multivalued\":false},{\"name\":\"emailPassword\",\"displayName\":\"emailPassword\",\"permissions\":{\"view\":[\"admin\"],\"edit\":[\"admin\"]},\"multivalued\":false},{\"name\":\"emailPasswordCreated\",\"displayName\":\"emailPasswordCreated\",\"permissions\":{\"view\":[\"admin\"],\"edit\":[\"admin\"]},\"multivalued\":false},{\"name\":\"smsPassword\",\"displayName\":\"smsPassword\",\"permissions\":{\"view\":[\"admin\"],\"edit\":[\"admin\"]},\"multivalued\":false},{\"name\":\"smsPasswordCreated\",\"displayName\":\"smsPasswordCreated\",\"permissions\":{\"view\":[\"admin\"],\"edit\":[\"admin\"]},\"multivalued\":false}],\"groups\":[{\"name\":\"user-metadata\",\"displayHeader\":\"User metadata\",\"displayDescription\":\"Attributes, which refer to user metadata\"}]}"
+          ]
+        }
+      }
+    ]
+  },
+  "roles": {
+    "client": {
+      "addon-app-passwords": [
+        {
+          "name": "custom-email-password",
+          "attributes": {
+            "grant.passwords": ["emailPassword"]
+          }
+        },
+        {
+          "name": "custom-sms-password",
+          "attributes": {
+            "grant.passwords": ["smsPassword"]
+          }
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "themes": [
+    {
+      "name": "keycloak-console-addons",
+      "types": ["account", "admin"]
+    }
+  ]
+}

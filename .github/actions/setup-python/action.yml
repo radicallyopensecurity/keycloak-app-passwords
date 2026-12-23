@@ -1,0 +1,29 @@
+name: Setup Python
+description: Set up Python, a cached venv and the release tools
+
+runs:
+  using: composite
+  steps:
+    - name: Setup Python
+      id: setup-python
+      uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
+      with:
+        python-version: '3.14'
+
+    - name: Cache venv
+      uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+      with:
+        path: .venv
+        key: ${{ runner.os }}-py${{ steps.setup-python.outputs.python-version }}-venv-${{ hashFiles('.github/requirements.txt', '.internal/cz-filter-changelog/**') }}
+
+    - name: Setup venv
+      shell: bash
+      run: |
+        python -m venv .venv
+        echo "$PWD/.venv/bin" >> "$GITHUB_PATH"
+
+    - name: Install Dependencies
+      shell: bash
+      run: |
+        .venv/bin/pip install --require-hashes -r .github/requirements.txt
+        .venv/bin/pip install --no-deps --no-build-isolation ./.internal/cz-filter-changelog

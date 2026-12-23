@@ -1,0 +1,15 @@
+.git
+**/node_modules
+**/target
+**/dist
+**/.dev
+**/.vite
+**/screenshots
+**/videos
+release
+release-out
+console-addons/src/main/resources/theme-resources/resources/console-addons
+app-passwords/src/main/resources/theme-resources/resources
+email-manager/src/main/resources/theme-resources/resources
+account-dashboard/src/main/resources/theme-resources/resources
+addon-template/src/main/resources/theme-resources/resources

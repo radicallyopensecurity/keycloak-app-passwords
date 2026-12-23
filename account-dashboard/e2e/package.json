@@ -1,0 +1,19 @@
+{
+  "name": "keycloak-account-dashboard-e2e",
+  "version": "1.0.0",
+  "private": true,
+  "description": "keycloak-account-dashboard end-to-end tests",
+  "license": "GPL-3.0",
+  "scripts": {
+    "test": "cypress run --e2e",
+    "open": "cypress open --e2e"
+  },
+  "devDependencies": {
+    "@types/node": "24.19.2",
+    "cypress": "16.0.0",
+    "typescript": "5.9.3"
+  },
+  "engines": {
+    "node": ">=24"
+  }
+}

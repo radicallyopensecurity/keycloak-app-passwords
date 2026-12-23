@@ -1,0 +1,23 @@
+# build
+target/
+dist/
+release/
+release-out/
+node_modules/
+.venv/
+.internal/cz-filter-changelog/build/
+*.egg-info/
+
+# dev
+.dev/
+.vite/
+screenshots/
+videos/
+
+# editors
+.idea/
+*.iws
+*.iml
+*.ipr
+.vscode/
+.DS_Store

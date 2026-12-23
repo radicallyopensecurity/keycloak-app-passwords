@@ -1,0 +1,41 @@
+{
+  "$schema": "https://unpkg.com/@radicallyopensecurity/keycloak-console-addons/schema.json",
+  "pages": [
+    {
+      "console": "account",
+      "id": "test-page",
+      "label": "testPageTitle",
+      "module": "keycloak-console-addons-test/account.js",
+      "order": 20
+    },
+    {
+      "console": "account",
+      "id": "test-first",
+      "label": "testFirstTitle",
+      "module": "keycloak-console-addons-test/first.js",
+      "order": 10
+    },
+    {
+      "console": "account",
+      "id": "test-staff",
+      "label": "testStaffTitle",
+      "module": "keycloak-console-addons-test/staff.js",
+      "order": 30,
+      "roles": ["addon-test/user-staff"]
+    },
+    {
+      "console": "admin",
+      "id": "test-page",
+      "label": "testPageTitle",
+      "group": "testGroup",
+      "module": "keycloak-console-addons-test/admin.js",
+      "roles": ["addon-test/admin-*"]
+    },
+    {
+      "console": "admin",
+      "id": "test-detail",
+      "label": "testDetailTitle",
+      "module": "keycloak-console-addons-test/detail.js"
+    }
+  ]
+}

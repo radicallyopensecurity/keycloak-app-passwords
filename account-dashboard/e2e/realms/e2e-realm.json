@@ -1,0 +1,194 @@
+{
+  "realm": "e2e",
+  "enabled": true,
+  "accountTheme": "keycloak-console-addons",
+  "adminTheme": "keycloak-console-addons",
+  "users": [
+    {
+      "username": "e2e",
+      "enabled": true,
+      "email": "e2e@example.org",
+      "emailVerified": true,
+      "firstName": "E2E",
+      "lastName": "User",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "e2e",
+          "temporary": false
+        }
+      ],
+      "realmRoles": ["default-roles-e2e"],
+      "clientRoles": {
+        "realm-management": ["realm-admin"],
+        "addon-account-dashboard": ["user-read"],
+        "wiki": ["reader"]
+      },
+      "groups": ["/mail/user"]
+    },
+    {
+      "username": "outsider",
+      "enabled": true,
+      "email": "outsider@example.org",
+      "emailVerified": true,
+      "firstName": "Outsider",
+      "lastName": "User",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "outsider",
+          "temporary": false
+        }
+      ],
+      "realmRoles": ["default-roles-e2e"],
+      "groups": [],
+      "clientRoles": {
+        "addon-account-dashboard": ["user-read"]
+      }
+    },
+    {
+      "username": "reader",
+      "enabled": true,
+      "email": "reader@example.org",
+      "emailVerified": true,
+      "firstName": "Reader",
+      "lastName": "User",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "reader",
+          "temporary": false
+        }
+      ],
+      "realmRoles": ["default-roles-e2e"],
+      "clientRoles": {
+        "addon-account-dashboard": ["admin-read"]
+      },
+      "groups": []
+    },
+    {
+      "username": "manager",
+      "enabled": true,
+      "email": "manager@example.org",
+      "emailVerified": true,
+      "firstName": "Manager",
+      "lastName": "User",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "manager",
+          "temporary": false
+        }
+      ],
+      "realmRoles": ["default-roles-e2e"],
+      "clientRoles": {
+        "realm-management": ["realm-admin"]
+      },
+      "groups": []
+    }
+  ],
+  "clients": [
+    {
+      "clientId": "console-addons",
+      "name": "Console addons",
+      "publicClient": true,
+      "standardFlowEnabled": true,
+      "directAccessGrantsEnabled": false,
+      "fullScopeAllowed": false,
+      "rootUrl": "${authBaseUrl}",
+      "redirectUris": ["/realms/e2e/console-addons/silent-check-sso"],
+      "webOrigins": ["+"],
+      "attributes": {
+        "pkce.code.challenge.method": "S256"
+      }
+    },
+    {
+      "clientId": "console-addons-admin",
+      "name": "Console addons admin",
+      "publicClient": true,
+      "standardFlowEnabled": true,
+      "directAccessGrantsEnabled": false,
+      "rootUrl": "${authBaseUrl}",
+      "redirectUris": ["/realms/e2e/console-addons/silent-check-sso"],
+      "webOrigins": ["+"],
+      "attributes": {
+        "pkce.code.challenge.method": "S256"
+      }
+    },
+    {
+      "clientId": "wiki",
+      "name": "Wiki",
+      "baseUrl": "https://wiki.example.com",
+      "publicClient": true,
+      "standardFlowEnabled": false
+    },
+    {
+      "clientId": "no-home",
+      "name": "No home",
+      "publicClient": true,
+      "standardFlowEnabled": false
+    },
+    {
+      "clientId": "addon-account-dashboard",
+      "name": "Account dashboard",
+      "description": "Holds the roles of the account dashboard extension",
+      "publicClient": true,
+      "standardFlowEnabled": false,
+      "implicitFlowEnabled": false,
+      "directAccessGrantsEnabled": false,
+      "serviceAccountsEnabled": false,
+      "fullScopeAllowed": false,
+      "attributes": {
+        "roles.version": "1"
+      }
+    }
+  ],
+  "groups": [
+    {
+      "name": "mail",
+      "subGroups": [
+        {
+          "name": "user",
+          "clientRoles": {
+            "addon-account-dashboard": ["user-app-mail-read"]
+          }
+        }
+      ]
+    }
+  ],
+  "roles": {
+    "client": {
+      "addon-account-dashboard": [
+        {
+          "name": "admin-read",
+          "composite": true,
+          "composites": {
+            "client": {
+              "realm-management": ["query-realms"]
+            }
+          }
+        },
+        {
+          "name": "user-read"
+        },
+        {
+          "name": "user-app-mail-read"
+        },
+        {
+          "name": "admin-write",
+          "composite": true,
+          "composites": {
+            "client": {
+              "addon-account-dashboard": ["admin-read"]
+            }
+          }
+        }
+      ],
+      "wiki": [
+        {
+          "name": "reader"
+        }
+      ]
+    }
+  }
+}

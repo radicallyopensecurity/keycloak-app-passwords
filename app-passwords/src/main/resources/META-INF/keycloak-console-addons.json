@@ -1,0 +1,24 @@
+{
+  "$schema": "https://unpkg.com/@radicallyopensecurity/keycloak-console-addons/schema.json",
+  "pages": [
+    {
+      "console": "account",
+      "id": "app-passwords",
+      "label": "appPasswords",
+      "module": "keycloak-app-passwords/account/app-passwords.js",
+      "styles": ["keycloak-app-passwords/pages.css"],
+      "order": 40,
+      "enabledBy": "app-passwords.config",
+      "roles": ["addon-app-passwords/custom-*"]
+    },
+    {
+      "console": "admin",
+      "id": "app-passwords",
+      "label": "appPasswordsAdminTitle",
+      "module": "keycloak-app-passwords/admin/app-passwords.js",
+      "styles": ["keycloak-app-passwords/pages.css"],
+      "order": 20,
+      "roles": ["addon-app-passwords/admin-*"]
+    }
+  ]
+}

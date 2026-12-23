@@ -1,3 +1,3 @@
 #!/usr/bin/env bash
 
-(cd extension; make build-dev)
+mvn clean package -Pdev

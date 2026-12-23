@@ -1,0 +1,16 @@
+services:
+  keycloak:
+    image: quay.io/keycloak/keycloak:${KEYCLOAK_VERSION:?set KEYCLOAK_VERSION, as .internal/ci/e2e.sh does}
+    container_name: keycloak-app-passwords-e2e
+    command: start-dev --import-realm
+    ports:
+      - '127.0.0.1:${KC_PORT:-8080}:8080'
+    environment:
+      KC_HTTP_ENABLED: 'true'
+      KC_BOOTSTRAP_ADMIN_USERNAME: 'admin'
+      KC_BOOTSTRAP_ADMIN_PASSWORD: 'admin'
+      KC_HOSTNAME_STRICT: 'false'
+    volumes:
+      - ${EXTENSION_PATH:-../target/keycloak-app-passwords-DEV.jar}:/opt/keycloak/providers/keycloak-app-passwords.jar
+      - ${CONSOLE_ADDONS_JAR:-../../console-addons/target/keycloak-console-addons-DEV.jar}:/opt/keycloak/providers/keycloak-console-addons.jar
+      - ./realms:/opt/keycloak/data/import

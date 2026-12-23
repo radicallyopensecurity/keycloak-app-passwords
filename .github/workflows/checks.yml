@@ -1,0 +1,58 @@
+name: Checks
+
+on:
+  workflow_call:
+    inputs:
+      components:
+        type: string
+        required: true
+      e2e:
+        type: string
+        required: true
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    name: ${{ matrix.component }}
+    runs-on: ubuntu-latest
+    if: ${{ inputs.components != '[]' }}
+    strategy:
+      fail-fast: true
+      matrix:
+        component: ${{ fromJSON(inputs.components) }}
+    env:
+      COMPONENT: ${{ matrix.component }}
+    steps:
+      - name: Checkout Repo
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Setup Docker
+        uses: ./.github/actions/setup-docker
+        with:
+          component: ${{ matrix.component }}
+
+      - name: Lint
+        run: ./.internal/ci/docker-build.sh "$COMPONENT" lint
+
+      - name: Build
+        run: ./.internal/ci/docker-build.sh "$COMPONENT" build --output type=local,dest=out
+
+      - name: Test
+        run: ./.internal/ci/docker-build.sh "$COMPONENT" test
+
+      - name: Run End-to-End Tests
+        id: e2e
+        if: ${{ contains(fromJSON(inputs.e2e), matrix.component) }}
+        timeout-minutes: 45
+        run: ./.internal/ci/e2e.sh "$COMPONENT"
+
+      - name: Upload Screenshots
+        if: failure() && steps.e2e.outcome == 'failure'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: e2e-screenshots-${{ matrix.component }}
+          path: ${{ matrix.component }}/e2e/screenshots

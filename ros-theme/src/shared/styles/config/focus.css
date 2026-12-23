@@ -1,0 +1,26 @@
+/* Recolor keyboard focus without changing component borders or layouts. */
+:root :focus-visible {
+  outline-color: var(--ros-color-primary);
+  outline-style: solid;
+}
+
+:root input[type='checkbox'],
+:root input[type='radio'] {
+  accent-color: var(--ros-color-primary);
+}
+
+.pf-v5-c-switch {
+  --pf-v5-c-switch__input--focus__toggle--OutlineColor: var(
+    --ros-color-primary
+  );
+}
+
+@media (forced-colors: active) {
+  :root :focus-visible {
+    outline-color: Highlight;
+  }
+
+  .pf-v5-c-switch {
+    --pf-v5-c-switch__input--focus__toggle--OutlineColor: Highlight;
+  }
+}

@@ -1,0 +1,180 @@
+{
+  "realm": "e2e",
+  "enabled": true,
+  "accountTheme": "keycloak-console-addons",
+  "adminTheme": "keycloak-console-addons",
+  "users": [
+    {
+      "username": "e2e",
+      "enabled": true,
+      "email": "e2e@example.org",
+      "emailVerified": true,
+      "firstName": "E2E",
+      "lastName": "User",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "e2e",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "default-roles-e2e"
+      ],
+      "clientRoles": {
+        "realm-management": [
+          "realm-admin"
+        ],
+        "addon-template": [
+          "user-read"
+        ]
+      },
+      "groups": [
+        "/staff"
+      ]
+    },
+    {
+      "username": "outsider",
+      "enabled": true,
+      "email": "outsider@example.org",
+      "emailVerified": true,
+      "firstName": "Outsider",
+      "lastName": "User",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "outsider",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "default-roles-e2e"
+      ],
+      "groups": [],
+      "clientRoles": {
+        "addon-template": [
+          "user-read"
+        ]
+      }
+    },
+    {
+      "username": "reader",
+      "enabled": true,
+      "email": "reader@example.org",
+      "emailVerified": true,
+      "firstName": "Reader",
+      "lastName": "User",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "reader",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "default-roles-e2e"
+      ],
+      "clientRoles": {
+        "addon-template": [
+          "admin-read"
+        ]
+      },
+      "groups": []
+    },
+    {
+      "username": "manager",
+      "enabled": true,
+      "email": "manager@example.org",
+      "emailVerified": true,
+      "firstName": "Manager",
+      "lastName": "User",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "manager",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "default-roles-e2e"
+      ],
+      "clientRoles": {
+        "realm-management": [
+          "manage-realm",
+          "view-realm"
+        ]
+      },
+      "groups": []
+    }
+  ],
+  "clients": [
+    {
+      "clientId": "console-addons",
+      "name": "Console addons",
+      "publicClient": true,
+      "standardFlowEnabled": true,
+      "directAccessGrantsEnabled": false,
+      "fullScopeAllowed": false,
+      "rootUrl": "${authBaseUrl}",
+      "redirectUris": [
+        "/realms/e2e/console-addons/silent-check-sso"
+      ],
+      "webOrigins": [
+        "+"
+      ],
+      "attributes": {
+        "pkce.code.challenge.method": "S256"
+      }
+    },
+    {
+      "clientId": "console-addons-admin",
+      "name": "Console addons admin",
+      "publicClient": true,
+      "standardFlowEnabled": true,
+      "directAccessGrantsEnabled": false,
+      "rootUrl": "${authBaseUrl}",
+      "redirectUris": [
+        "/realms/e2e/console-addons/silent-check-sso"
+      ],
+      "webOrigins": [
+        "+"
+      ],
+      "attributes": {
+        "pkce.code.challenge.method": "S256"
+      }
+    },
+    {
+      "clientId": "addon-template",
+      "name": "Template",
+      "description": "Holds the roles of the template extension",
+      "publicClient": true,
+      "standardFlowEnabled": false,
+      "implicitFlowEnabled": false,
+      "directAccessGrantsEnabled": false,
+      "serviceAccountsEnabled": false,
+      "fullScopeAllowed": false
+    }
+  ],
+  "groups": [
+    {
+      "name": "staff",
+      "clientRoles": {
+        "addon-template": [
+          "user-notice-staff"
+        ]
+      }
+    }
+  ],
+  "roles": {
+    "client": {
+      "addon-template": [
+        {
+          "name": "user-read"
+        },
+        {
+          "name": "user-notice-staff"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,101 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://unpkg.com/@radicallyopensecurity/keycloak-console-addons/schema.json",
+  "title": "Keycloak Console Addons descriptor",
+  "description": "The pages an extension adds to the Keycloak consoles, in META-INF/keycloak-console-addons.json",
+  "type": "object",
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "pages": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/page"
+      }
+    }
+  },
+  "required": ["pages"],
+  "additionalProperties": false,
+  "$defs": {
+    "resource": {
+      "description": "A path inside the theme resources",
+      "type": "string",
+      "pattern": "^(?!.*\\.\\.)(?!.*//)[A-Za-z0-9][A-Za-z0-9._/-]*$"
+    },
+    "page": {
+      "type": "object",
+      "properties": {
+        "console": {
+          "description": "Which console the page goes in",
+          "enum": ["account", "admin"]
+        },
+        "id": {
+          "description": "The page's unique name, also its address in the console",
+          "type": "string",
+          "pattern": "^[a-z0-9][a-z0-9-]*$"
+        },
+        "label": {
+          "description": "The message key for the menu entry",
+          "type": "string",
+          "minLength": 1
+        },
+        "module": {
+          "description": "Where the page's module lives in the theme resources",
+          "$ref": "#/$defs/resource"
+        },
+        "group": {
+          "description": "The message key of the menu group to put the page in",
+          "type": "string",
+          "minLength": 1
+        },
+        "styles": {
+          "description": "Style sheets to load with the page",
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/resource"
+          }
+        },
+        "order": {
+          "description": "Where the page sits in the menu, lower first",
+          "type": "integer"
+        },
+        "index": {
+          "description": "Account only: the console opens on this page",
+          "type": "boolean"
+        },
+        "roles": {
+          "description": "Client roles as client/role, any one of which shows the page. A trailing * acts as a wildcard. Admin pages also show to users who can manage the realm",
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[^/]+(/[^/]+)*/([^/*]+\\*?|\\*)$"
+          }
+        },
+        "enabledBy": {
+          "description": "A realm attribute with a JSON object: enabled false hides the page, a roles list adds client roles that show it",
+          "type": "string",
+          "pattern": "^[A-Za-z0-9._-]{1,255}$"
+        }
+      },
+      "required": ["console", "id", "label", "module"],
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "console": {
+                "const": "admin"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "index": false
+            }
+          }
+        }
+      ]
+    }
+  }
+}

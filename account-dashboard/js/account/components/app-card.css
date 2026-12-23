@@ -1,0 +1,14 @@
+.account-dashboard__card-name {
+  align-self: center;
+}
+
+a.account-dashboard__card {
+  color: inherit;
+  text-decoration: none;
+}
+
+a.account-dashboard__card:hover,
+a.account-dashboard__card:focus-visible {
+  box-shadow: var(--pf-v5-global--BoxShadow--md);
+  text-decoration: none;
+}

@@ -1,0 +1,40 @@
+name: Setup Docker
+description: Set up Buildx, the GitHub Actions layer cache and the Maven and npm cache mounts
+
+inputs:
+  component:
+    description: The component whose dependencies key the cache
+    required: true
+
+runs:
+  using: composite
+  steps:
+    - name: Setup Buildx
+      uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4.4.1
+
+    - name: Expose Runtime
+      uses: crazy-max/ghaction-github-runtime@04d248b84655b509d8c44dc1d6f990c879747487 # v4.0.0
+
+    - name: Cache Mounts
+      uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+      with:
+        path: .cache/docker
+        key: >-
+          docker-mounts-${{ inputs.component }}-${{ hashFiles(
+            format('{0}/**/pom.xml', inputs.component),
+            format('{0}/**/package-lock.json', inputs.component),
+            'pom.xml',
+            'console-addons-js/package-lock.json'
+          ) }}
+        restore-keys: |
+          docker-mounts-${{ inputs.component }}-
+          docker-mounts-
+
+    - name: Inject Cache Mounts
+      uses: reproducible-containers/buildkit-cache-dance@5422eac04292c961a382e0f584ea0f03ad9da723 # v3.4.0
+      with:
+        cache-map: |
+          {
+            ".cache/docker/m2": { "target": "/root/.m2", "id": "m2" },
+            ".cache/docker/npm": { "target": "/root/.npm", "id": "npm" }
+          }
