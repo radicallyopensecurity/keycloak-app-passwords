@@ -38,6 +38,16 @@
       "allowedVersions": "/^v?24(?:[.-]|$)/"
     },
     {
+      "description": "Keep mise on Java 21 to match the Maven build images.",
+      "matchManagers": [
+        "mise"
+      ],
+      "matchPackageNames": [
+        "java-jdk"
+      ],
+      "allowedVersions": "/^21(?:[.+-]|$)/"
+    },
+    {
       "matchManagers": [
         "maven"
       ],
