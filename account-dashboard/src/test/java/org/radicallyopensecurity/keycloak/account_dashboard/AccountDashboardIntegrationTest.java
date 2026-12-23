@@ -97,6 +97,7 @@ class AccountDashboardIntegrationTest {
                     ClientBuilder.create(CLIENT_ID)
                         .publicClient(true)
                         .fullScopeEnabled(false)
+                        .defaultClientScopes("basic", "roles", "kc-admin-api")
                         .directAccessGrantsEnabled(true)
                         .build(),
                     ClientBuilder.create("board").publicClient(true).baseUrl("https://board.example.com").build()

@@ -155,7 +155,7 @@ And start a `docker` container:
 ```yml
 services:
   keycloak:
-    image: quay.io/keycloak/keycloak:26.8.0
+    image: quay.io/keycloak/keycloak:26.8.3
     command: start-dev
     volumes:
       - /path/to/keycloak-console-addons.jar:/opt/keycloak/providers/keycloak-console-addons.jar

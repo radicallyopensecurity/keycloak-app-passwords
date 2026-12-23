@@ -65,6 +65,7 @@ class ConsoleAddonsIntegrationTest {
                     ClientBuilder.create("console-addons")
                         .publicClient()
                         .fullScopeEnabled(false)
+                        .defaultClientScopes("basic", "roles", "kc-admin-api")
                         .directAccessGrantsEnabled(),
                     ClientBuilder.create("addon-test").publicClient()
                 )
@@ -187,6 +188,10 @@ class ConsoleAddonsIntegrationTest {
             ClientRepresentation client = client(realm, clientId);
 
             assertNotNull(client, clientId);
+            assertEquals(
+                clientId.equals("console-addons-admin"),
+                client.getDefaultClientScopes().contains("kc-admin-api")
+            );
             assertTrue(client.isPublicClient());
             assertTrue(client.isStandardFlowEnabled());
             assertFalse(client.isDirectAccessGrantsEnabled());

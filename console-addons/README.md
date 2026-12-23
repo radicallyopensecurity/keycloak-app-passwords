@@ -11,7 +11,7 @@
   </p>
 
 [![Version 1.0.1](https://img.shields.io/badge/Version-1.0.1-blue)](https://github.com/radicallyopensecurity/keycloak-extensions/releases)
-[![Keycloak 26.8](https://img.shields.io/badge/Keycloak-26.8-00b8e3?logo=keycloak&logoColor=white)](https://www.keycloak.org/archive/downloads-26.8.0.html)
+[![Keycloak 26.8](https://img.shields.io/badge/Keycloak-26.8-00b8e3?logo=keycloak&logoColor=white)](https://www.keycloak.org/archive/downloads-26.8.3.html)
 [![Java 21](https://img.shields.io/badge/Java-21-orange?logo=openjdk)](https://adoptium.net/temurin/releases/?version=21)
 [![Node 24](https://img.shields.io/badge/Node-24-339933?logo=nodedotjs&logoColor=white)](https://nodejs.org/en/download/archive/v24)
 
@@ -130,6 +130,8 @@ In the account console, `account.js` wraps the browser's `fetch`. When the conso
 The admin console has no `content.json`. Here `admin.js` adds the pages to the stock menu itself, and draws a page into the main area when its address is opened.
 
 The consoles don't hand their token to a page. Instead, the pages sign in silently in a hidden frame on `Keycloak`'s own origin, account pages with the `console-addons` client and admin pages with `console-addons-admin`, and call APIs with that token.
+
+The `console-addons-admin` client needs `kc-admin-api` as a default client scope.
 
 ### The descriptor
 
